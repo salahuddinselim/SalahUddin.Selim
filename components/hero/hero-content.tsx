@@ -27,7 +27,7 @@ export function HeroContent({ profile }: { profile: SanityProfile | null }) {
       <h1 className="font-heading font-bold mb-3 leading-[1.0]">
         <span className="block text-foreground" style={{ fontSize: "clamp(3rem, 8vw, 76px)" }}>
           Salah Uddin
-        </span>
+        </span>{" "}
         <span className="block text-accent" style={{ fontSize: "clamp(3rem, 8vw, 76px)" }}>
           Selim
         </span>

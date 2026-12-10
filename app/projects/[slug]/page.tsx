@@ -4,8 +4,10 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { GitBranch, ExternalLink, ArrowLeft } from "lucide-react"
 import { getProjects } from "@/lib/sanity/fetch"
+import type { SanityProject } from "@/types"
 import { s as siteUrl } from "@/data/site"
 import { buildProjectJsonLd, serializeJsonLd } from "@/lib/project-jsonld"
+import { splitParagraphs } from "@/lib/utils"
 
 export const dynamic = "force-static"
 export const revalidate = 3600
@@ -18,6 +20,15 @@ export async function generateStaticParams() {
 async function getProject(slug: string) {
   const projects = await getProjects()
   return projects.find((p) => p.slug === slug) ?? null
+}
+
+// Up to 3 other projects, same category first, so every detail page links
+// onward instead of being a crawl dead-end.
+async function getRelatedProjects(current: SanityProject) {
+  const others = (await getProjects()).filter((p) => p.slug && p._id !== current._id)
+  const sameCategory = others.filter((p) => p.category === current.category)
+  const rest = others.filter((p) => p.category !== current.category)
+  return [...sameCategory, ...rest].slice(0, 3)
 }
 
 export async function generateMetadata({
@@ -58,6 +69,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) notFound()
 
   const jsonLd = buildProjectJsonLd(project, `${siteUrl}/projects/${slug}`)
+  const related = await getRelatedProjects(project)
 
   return (
     <main className="min-h-screen pt-28 pb-24">
@@ -99,9 +111,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.year} &middot; {project.category === "ml" ? "data & ml" : project.category}
         </p>
 
-        <p className="text-base text-muted font-body leading-relaxed max-w-prose mt-6">
-          {project.longDescription}
-        </p>
+        <div className="mt-6 space-y-4 max-w-prose">
+          {splitParagraphs(project.longDescription).map((para) => (
+            <p key={para} className="text-base text-muted font-body leading-relaxed">
+              {para}
+            </p>
+          ))}
+        </div>
 
         {project.technologies && project.technologies.length > 0 && (
           <div className="mt-6">
@@ -145,6 +161,34 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </a>
           )}
         </div>
+
+        {related.length > 0 && (
+          <nav aria-labelledby="more-projects" className="mt-16 pt-8 border-t border-white/10">
+            <h2
+              id="more-projects"
+              className="text-xs font-heading font-semibold text-foreground/60 uppercase tracking-wider mb-4"
+            >
+              More Projects
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {related.map((p) => (
+                <li key={p._id}>
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="block h-full rounded-xl border border-white/10 p-4 hover:border-accent/40 transition-colors"
+                  >
+                    <span className="block text-sm font-heading font-semibold text-foreground">
+                      {p.title}
+                    </span>
+                    <span className="block text-xs text-muted font-body mt-1 line-clamp-2">
+                      {p.description}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </main>
   )

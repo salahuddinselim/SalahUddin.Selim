@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import nextDynamic from "next/dynamic"
+import { buildPageMeta } from "@/data/page-meta"
 
 const MonitorSection = nextDynamic(
   () => import("@/components/sections/monitor-section").then((mod) => mod.MonitorSection),
@@ -7,16 +8,14 @@ const MonitorSection = nextDynamic(
 )
 
 export const metadata: Metadata = {
-  title: "Monitor",
-  description:
-    "Public system dashboard — real-time analytics, infrastructure health, and content metrics for salahuddin.dev.",
-  openGraph: {
-    title: "Monitor | Salah Uddin Selim",
-    description:
-      "Public system dashboard — real-time analytics, infrastructure health, and content metrics for salahuddin.dev.",
-  },
-  robots: { index: true, follow: true },
-  alternates: { canonical: "/analytics" },
+  ...buildPageMeta(
+    "/analytics",
+    "Monitor",
+    "Public system dashboard — real-time analytics, infrastructure health, and content metrics for this portfolio.",
+  ),
+  // A live-metrics dashboard has no search value; keep it out of the index
+  // (links on it are still followed).
+  robots: { index: false, follow: true },
 }
 export const dynamic = "force-static"
 

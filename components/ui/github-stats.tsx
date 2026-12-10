@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState, useEffect, useCallback } from "react"
 import { GitFork, Star, BookOpen, Users } from "lucide-react"
 import { motion } from "framer-motion"
 
@@ -79,14 +79,20 @@ export function GitHubStats({ onLoaded }: { onLoaded?: (stats: GitHubStats) => v
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)
   const cacheRef = useRef<{ data: GitHubStats; ts: number } | null>(null)
+  // Latest onLoaded without making fetchStats (and the mount effect) depend on
+  // the caller passing a stable callback.
+  const onLoadedRef = useRef(onLoaded)
+  useEffect(() => {
+    onLoadedRef.current = onLoaded
+  }, [onLoaded])
 
-  async function fetchStats() {
+  const fetchStats = useCallback(async () => {
     const now = Date.now()
     const cached = cacheRef.current
     if (cached && now - cached.ts < 3600 * 1000) {
       setStats(cached.data)
       setLoading(false)
-      onLoaded?.(cached.data)
+      onLoadedRef.current?.(cached.data)
       return
     }
 
@@ -101,7 +107,7 @@ export function GitHubStats({ onLoaded }: { onLoaded?: (stats: GitHubStats) => v
 
       cacheRef.current = { data: result, ts: Date.now() }
       setStats(result)
-      onLoaded?.(result)
+      onLoadedRef.current?.(result)
       try {
         localStorage.setItem(LAST_KNOWN_STATS_KEY, JSON.stringify(result))
       } catch {
@@ -114,7 +120,7 @@ export function GitHubStats({ onLoaded }: { onLoaded?: (stats: GitHubStats) => v
         if (raw) {
           const parsed: GitHubStats = JSON.parse(raw)
           setStats(parsed)
-          onLoaded?.(parsed)
+          onLoadedRef.current?.(parsed)
         }
       } catch {
         // no last-known stats available — will show the plain error state
@@ -122,11 +128,11 @@ export function GitHubStats({ onLoaded }: { onLoaded?: (stats: GitHubStats) => v
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     fetchStats()
-  }, [])
+  }, [fetchStats])
 
   const statItems: StatItem[] = stats
     ? [

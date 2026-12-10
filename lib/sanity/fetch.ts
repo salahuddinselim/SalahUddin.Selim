@@ -27,6 +27,7 @@ const skillsQuery = groq`*[_type == "skill"] | order(order asc) {
 
 const projectsQuery = groq`*[_type == "project"] | order(year desc, featured desc) {
   _id,
+  _updatedAt,
   title,
   "slug": slug.current,
   description,

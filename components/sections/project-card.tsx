@@ -5,7 +5,7 @@ import Image from "next/image"
 import { AnimatePresence, motion, type Transition } from "framer-motion"
 import { X, GitBranch, ArrowUpRight } from "lucide-react"
 import { useOutsideClick } from "@/hooks/use-outside-click"
-import { cn } from "@/lib/utils"
+import { cn, splitParagraphs } from "@/lib/utils"
 import type { SanityProject as Project } from "@/types"
 
 const modalTransition = {
@@ -220,9 +220,13 @@ export const ProjectCard = memo(function ProjectCard({
                 )}
               </div>
             ) : (
-              <p className="text-sm text-secondary leading-relaxed">
-                {project.longDescription ?? project.description}
-              </p>
+              <div className="space-y-3">
+                {splitParagraphs(project.longDescription || project.description).map((para) => (
+                  <p key={para} className="text-sm text-secondary leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
             )}
           </div>
 
@@ -391,7 +395,11 @@ export const ProjectCard = memo(function ProjectCard({
                       "[-webkit-overflow-scrolling:touch]",
                     )}
                   >
-                    <p className="leading-relaxed">{project.longDescription}</p>
+                    {splitParagraphs(project.longDescription).map((para) => (
+                      <p key={para} className="leading-relaxed">
+                        {para}
+                      </p>
+                    ))}
                     <div className="flex flex-wrap gap-2">
                       {(project.technologies ?? []).map((tech) => (
                         <span

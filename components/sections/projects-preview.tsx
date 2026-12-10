@@ -4,7 +4,7 @@ import { useState, useMemo, useCallback, startTransition } from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { ArrowUpRight, Award } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import type { SanityProject } from "@/types"
 
 const ProjectCard = dynamic(

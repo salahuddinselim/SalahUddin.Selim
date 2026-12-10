@@ -17,7 +17,7 @@ export const siteConfig = {
   title: "Salah Uddin Selim | BSc Graduate in CSE & Aspiring Data Analyst",
   titleTemplate: "%s | Salah Uddin Selim",
   description:
-    "BSc graduate in Computer Science & Engineering from UIU (GPA 3.79/4.0, graduated Nov 2026) with hands-on experience in full-stack web development, IoT systems, and algorithm design. Built 5 production-quality projects across Java, Python, PHP, C/C++, and Arduino.",
+    "CSE graduate from UIU (GPA 3.79/4.0) and aspiring data analyst, with hands-on full-stack web, IoT, and AI projects in Python, Java, PHP, and Next.js.",
   ogDescription:
     "BSc graduate in Computer Science & Engineering from United International University (Nov 2026), aspiring data analyst with a background in full-stack engineering, IoT, and AI.",
   keywords: [

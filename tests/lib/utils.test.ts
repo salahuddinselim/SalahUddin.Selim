@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { cn } from "@/lib/utils"
+import { cn, splitParagraphs } from "@/lib/utils"
 
 describe("cn", () => {
   it("merges class names", () => {
@@ -20,5 +20,20 @@ describe("cn", () => {
 
   it("handles undefined and null", () => {
     expect(cn("a", undefined, "b", null)).toBe("a b")
+  })
+})
+
+describe("splitParagraphs", () => {
+  it("splits on blank lines and trims", () => {
+    expect(splitParagraphs("One.\n\n  Two.\n \nThree.")).toEqual(["One.", "Two.", "Three."])
+  })
+
+  it("keeps single newlines inside a paragraph", () => {
+    expect(splitParagraphs("a\nb")).toEqual(["a\nb"])
+  })
+
+  it("handles empty input", () => {
+    expect(splitParagraphs(undefined)).toEqual([])
+    expect(splitParagraphs("  \n\n ")).toEqual([])
   })
 })

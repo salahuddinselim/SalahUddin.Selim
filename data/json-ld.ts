@@ -42,18 +42,8 @@ export function buildJsonLd(socials: SocialLinkData[], email?: string, gpaText?:
         description: `BSc graduate in Computer Science & Engineering from UIU (${gpaText ?? fallbackGpaText}, graduated Nov 2026) with hands-on experience in full-stack web development, IoT systems, and algorithm design.`,
         publisher: { "@id": `${s}/#person` },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${s}/#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: s },
-          { "@type": "ListItem", position: 2, name: "Projects", item: `${s}/projects` },
-          { "@type": "ListItem", position: 3, name: "Credentials", item: `${s}/credentials` },
-          { "@type": "ListItem", position: 4, name: "Forge", item: `${s}/forge` },
-          { "@type": "ListItem", position: 5, name: "Persona", item: `${s}/persona` },
-          { "@type": "ListItem", position: 6, name: "Gallery", item: `${s}/gallery` },
-        ],
-      },
+      // No site-wide BreadcrumbList here: a breadcrumb describes where the
+      // *current* page sits, so it's emitted per page (see lib/project-jsonld.ts).
     ],
   }
 }

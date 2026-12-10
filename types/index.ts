@@ -97,6 +97,7 @@ export interface SanityProfile {
 export interface SanityProject {
   _id: string
   _type: "project"
+  _updatedAt?: string
   title: string
   slug: string
   description: string

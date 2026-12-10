@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { HeroSection } from "@/components/sections/hero-section"
 import { ResearchSection } from "@/components/sections/research-section"
+import { WhyHireMe } from "@/components/sections/why-hire-me"
 import nextDynamic from "next/dynamic"
 import {
   getProjects,
@@ -76,6 +77,7 @@ export default async function Home() {
   return (
     <main>
       <HeroSection />
+      <WhyHireMe />
       <ResearchSection />
       <ProjectsPreview projects={allProjects} />
       <AboutPreview education={education} profile={profile} />
