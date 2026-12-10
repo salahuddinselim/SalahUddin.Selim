@@ -1,13 +1,13 @@
 # Salah Uddin Selim
 
-> CSE student at United International University (Dhaka, Bangladesh), aspiring data analyst with hands-on experience in full-stack web development, IoT systems, and algorithm design.
+> BSc graduate in Computer Science & Engineering from United International University (Dhaka, Bangladesh; graduated Nov 2026), aspiring data analyst with hands-on experience in full-stack web development, IoT systems, and algorithm design.
 
 Salah Uddin Selim is currently seeking internships and research opportunities in data analysis. His background combines full-stack engineering (Java, Python, PHP, C/C++, JavaScript/Node.js, SQL) with IoT and AI project work, and he is building analytical skills to work with data professionally.
 
 ## Identity
 - Name: Salah Uddin Selim (also commonly spelled/searched as "Sala Uddin Selim" or "Salauddin Selim" — same person)
-- Role: CSE Student & Aspiring Data Analyst
-- Education: B.Sc. in Computer Science & Engineering, United International University (GPA 3.79/4.0)
+- Role: BSc Graduate in CSE & Aspiring Data Analyst
+- Education: B.Sc. in Computer Science & Engineering, United International University (GPA 3.79/4.0, graduated Nov 2026)
 - Location: Dhaka, Bangladesh
 - Award: 6th Runner-Up, UIU Software Project Competition, Spring 2025
 - Contact: selimsalahuddin19@gmail.com
