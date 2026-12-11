@@ -11,7 +11,6 @@ const SERIES = [
 ] as const
 
 const yPct = (value: number) => ((MAX - value) / (MAX - MIN)) * 100
-const formatGpa = (g: TermGrade) => `${g.gpaEstimated ? "≈ " : ""}${g.gpa.toFixed(2)}`
 
 // Plain SVG + CSS. The lines draw from left to right when scrolled into view
 // (.grade-plot in globals.css). The SVG stretches to fill its box, so
@@ -103,7 +102,7 @@ export function GradeChart({ grades }: { grades: TermGrade[] }) {
                   <span className="mb-1 block font-semibold text-foreground">{g.term}</span>
                   CGPA {g.cgpa.toFixed(2)}
                   <br />
-                  GPA {formatGpa(g)}
+                  GPA {g.gpa.toFixed(2)}
                 </span>
               </div>
             ))}
@@ -143,7 +142,7 @@ export function GradeChart({ grades }: { grades: TermGrade[] }) {
             {grades.map((g) => (
               <tr key={g.term} className="border-t border-white/[0.06]">
                 <td className="py-1">{g.term}</td>
-                <td className="py-1">{formatGpa(g)}</td>
+                <td className="py-1">{g.gpa.toFixed(2)}</td>
                 <td className="py-1">{g.cgpa.toFixed(2)}</td>
               </tr>
             ))}

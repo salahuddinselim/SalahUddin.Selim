@@ -26,16 +26,14 @@ export const projectScope: Record<string, string> = {
   inferno: "Secure app-to-service link, dashboard, diagnostics, and passive device discovery.",
   "moonphase-pro":
     "Moon age and phase, monthly calendar, zodiac panel, Hijri hub, and garden guide.",
-  "natural-voice":
-    "Voice profiling, drift scores, checked revisions, and adapters for several LLMs.",
+  "natural-voice": "Claude skill and CLI: voice profiles, drift checks, and validated revisions.",
   "multilevel-puzzle-solving-game":
     "Five puzzle modules, shared rooms, real-time chat, hints, and a leaderboard.",
   tournymate: "Live scores, points tables, squad management, scheduling, and an admin dashboard.",
-  "automated-fish-pond-monitoring":
-    "Water level, temperature, feeding, pH, turbidity, and gas readings.",
-  "ai-voice-assistant": "Web search, app control, reminders, and spoken replies by voice command.",
+  "automated-fish-pond-monitoring": "Arduino Uno, five sensors, two pumps, and a servo feeder.",
+  "ai-voice-assistant": "Terminal app: web search, app control, reminders, and spoken replies.",
   "player-information-system":
-    "Player lookup, top scorer, all-rounders, and a most-valuable-player ranking.",
+    "Terminal menu: player lookup, top scorer, all-rounders, and most valuable player.",
 }
 
 export const projectCategoryLabels: Record<string, string> = {
@@ -44,4 +42,5 @@ export const projectCategoryLabels: Record<string, string> = {
   frontend: "Frontend",
   backend: "Backend",
   ml: "AI & ML",
+  hardware: "Hardware & IoT",
 }

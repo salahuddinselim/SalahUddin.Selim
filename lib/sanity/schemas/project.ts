@@ -37,6 +37,7 @@ export const project = defineType({
           { title: "Backend", value: "backend" },
           { title: "Full Stack", value: "fullstack" },
           { title: "Data & ML", value: "ml" },
+          { title: "Hardware / IoT", value: "hardware" },
         ],
       },
     }),

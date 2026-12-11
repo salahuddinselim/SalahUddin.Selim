@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { GitBranch, ExternalLink, ArrowLeft } from "lucide-react"
 import { getProjects } from "@/lib/sanity/fetch"
 import type { SanityProject } from "@/types"
+import { projectCategoryLabels } from "@/data/project-scope"
 import { s as siteUrl } from "@/data/site"
 import { buildProjectJsonLd, serializeJsonLd } from "@/lib/project-jsonld"
 import { splitParagraphs } from "@/lib/utils"
@@ -111,7 +112,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         </h1>
         <p className="text-accent font-body mt-2">{project.description}</p>
         <p className="text-xs text-secondary font-mono mt-2">
-          {project.year} &middot; {project.category === "ml" ? "data & ml" : project.category}
+          {project.year} &middot; {projectCategoryLabels[project.category] ?? project.category}
         </p>
 
         <div className="mt-6 space-y-4 max-w-prose">
