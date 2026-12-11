@@ -13,7 +13,7 @@ import { TECH_STACK, type TechStackItem } from "@/lib/tech-stack"
 const INNER_RADIUS = 560
 const OUTER_RADIUS = 760
 const INNER_ITEMS = TECH_STACK.slice(0, 8)
-const OUTER_ITEMS = TECH_STACK.slice(8)
+const OUTER_ITEMS = TECH_STACK.slice(8, 19)
 const DURATION_S = 90
 const OUTER_DURATION_S = 130
 
@@ -130,8 +130,7 @@ function Ring({
 export function HeroTechRing() {
   // Inner ring (8 icons): most desktop/laptop screens.
   const innerEnabled = useRoomFor(1440, 800)
-  // Outer ring (the remaining 11 icons, all of TECH_STACK together with the
-  // inner ring): only on genuinely wide monitors. At OUTER_RADIUS=760 the
+  // Outer ring (the next 11 icons; the rest of TECH_STACK would overcrowd it): only on genuinely wide monitors. At OUTER_RADIUS=760 the
   // ring is 1520px across -- showing it on a cramped viewport would clip
   // hard or crowd the inner ring, so it stays gated well above the inner
   // ring's own threshold instead of sharing it.

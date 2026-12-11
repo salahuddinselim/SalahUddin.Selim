@@ -22,13 +22,6 @@ interface Reason {
 // Every claim here is backed by something on this site or in the CV
 // (public/Salah_Uddin_Selim.pdf). Keep it that way when editing — recruiters
 // check, and one inflated line undermines the rest.
-const stats = [
-  { value: "3.79", label: "CGPA / 4.00 · UIU" },
-  { value: "15+", label: "Shipped projects" },
-  { value: "4", label: "Research manuscripts" },
-  { value: "6th", label: "UIU Software Competition" },
-]
-
 const reasons: Reason[] = [
   {
     icon: Database,
@@ -38,7 +31,7 @@ const reasons: Reason[] = [
   {
     icon: Microscope,
     title: "I report what the data says — even when it's a no",
-    body: "My LLM-inference study found INT8 and INT4 used 2.4× and 7.8× the energy of FP16 on consumer GPUs, the opposite of the hypothesis. I wrote it up honestly. You get conclusions you can trust in a decision meeting.",
+    body: "My LLM-inference study found INT8 and INT4 used 2.4× and 7.8× the energy of FP16 for the Qwen model on a consumer GPU, the opposite of the usual assumption. I wrote it up as the negative result it was. You get conclusions you can trust in a decision meeting.",
   },
   {
     icon: BrainCircuit,
@@ -58,11 +51,18 @@ const reasons: Reason[] = [
   {
     icon: Trophy,
     title: "I deliver under pressure, in a team",
-    body: "Won 6th Runner-Up at UIU's Software Project Competition (Spring 2025) with a multiplayer Java puzzle game, and co-authored three research papers. I communicate clearly and finish what I start.",
+    body: "Won 6th Runner-Up at UIU's Software Project Competition (Spring 2025) with a multiplayer Java puzzle game, and co-wrote three research manuscripts. I communicate clearly and finish what I start.",
   },
 ]
 
-export function WhyHireMe() {
+export function WhyHireMe({ projectCount }: { projectCount?: number }) {
+  const stats = [
+    { value: "3.79", label: "CGPA / 4.00 · UIU" },
+    { value: `${projectCount || 17}`, label: "Projects built" },
+    { value: "4", label: "Research manuscripts" },
+    { value: "6th Runner-Up", label: "UIU Software Project Competition" },
+  ]
+
   return (
     <motion.section
       id="why-hire-me"
@@ -102,7 +102,9 @@ export function WhyHireMe() {
               <dt className="text-[11px] font-mono uppercase tracking-widest text-foreground/40">
                 {stat.label}
               </dt>
-              <dd className="mt-2 text-3xl font-heading font-bold text-accent">{stat.value}</dd>
+              <dd className="mt-2 text-2xl sm:text-3xl font-heading font-bold text-accent">
+                {stat.value}
+              </dd>
             </div>
           ))}
         </dl>

@@ -22,9 +22,11 @@ const itemVariants = {
 export function PersonaSection({
   socials,
   education,
+  projectCount,
 }: {
   socials: SocialLinkData[]
   education: EducationData[]
+  projectCount?: number
 }) {
   const ongoingEducation =
     education.find((edu) => edu.status === "ongoing") ??
@@ -45,7 +47,10 @@ export function PersonaSection({
       }
     }
     if (stat.label === "Credits Earned" && ongoingEducation?.completedCredits != null) {
-      return { ...stat, value: `${ongoingEducation.completedCredits}+` }
+      return { ...stat, value: `${ongoingEducation.completedCredits}` }
+    }
+    if (stat.label === "Projects Built" && projectCount) {
+      return { ...stat, value: `${projectCount}` }
     }
     if (stat.label === "GitHub Repos" && repoCount != null) {
       return { ...stat, value: `${repoCount}` }
@@ -101,14 +106,15 @@ export function PersonaSection({
                   </span>
                 </>
               )}{" "}
-              (graduated Nov 2026). I build at the intersection of full-stack development, IoT
-              systems, and algorithm design.
+              (graduated Nov 2026). I work across data analysis, machine learning, and full-stack
+              development.
             </p>
             <p>
-              My current focus: full-stack engineering with JavaFX and PHP, IoT systems with Arduino
-              sensors, and AI-driven applications. Award-winning project at UIU Spring 2025 Software
-              Project Competition.
+              My current focus is Python, PHP, and AI/ML. I developed my teamwork and leadership
+              through group projects at university, including Mystic Maze, which won 6th Runner-Up
+              at the UIU Software Project Competition in Spring 2025, and TournyMate.
             </p>
+            <p>I&apos;m open to Data Analyst, Research Assistant, and AI/ML Engineer roles.</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="font-mono text-xs text-[rgba(255,255,255,0.45)] px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04]">

@@ -68,7 +68,6 @@ export function HeroActions() {
           onClick={() => setCvOpen((o) => !o)}
           aria-expanded={cvOpen}
           aria-controls="cv-dropdown"
-          aria-label="View or download resume"
           className={cn(
             "inline-flex items-center justify-center gap-2.5",
             "w-full sm:w-auto min-h-[48px] sm:min-h-[52px] min-w-0 sm:min-w-[180px]",

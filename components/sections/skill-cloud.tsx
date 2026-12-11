@@ -8,6 +8,7 @@ const categoryColors: Record<string, string> = {
   languages: "#00D9FF",
   frontend: "#8B5CF6",
   backend: "#22C55E",
+  ml: "#F472B6",
   iot: "#F97316",
   tools: "#EAB308",
 }

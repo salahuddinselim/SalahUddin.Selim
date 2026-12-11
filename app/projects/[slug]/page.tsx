@@ -40,7 +40,13 @@ export async function generateMetadata({
   const project = await getProject(slug)
   if (!project) return {}
 
-  const title = `${project.title} | Projects`
+  // Keep search titles near 60 characters: drop the descriptive half of
+  // "Name — What it is" when the site name would push it past that.
+  // (The layout's title template appends " | Salah Uddin Selim".)
+  const title =
+    `${project.title} | Salah Uddin Selim`.length <= 65
+      ? project.title
+      : project.title.split(" — ")[0]
   const description = project.description
 
   return {
@@ -107,13 +113,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.title}
         </h1>
         <p className="text-accent font-body mt-2">{project.description}</p>
-        <p className="text-xs text-muted font-mono mt-2">
+        <p className="text-xs text-secondary font-mono mt-2">
           {project.year} &middot; {project.category === "ml" ? "data & ml" : project.category}
         </p>
 
         <div className="mt-6 space-y-4 max-w-prose">
           {splitParagraphs(project.longDescription).map((para) => (
-            <p key={para} className="text-base text-muted font-body leading-relaxed">
+            <p key={para} className="text-base text-secondary font-body leading-relaxed">
               {para}
             </p>
           ))}
@@ -180,7 +186,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                     <span className="block text-sm font-heading font-semibold text-foreground">
                       {p.title}
                     </span>
-                    <span className="block text-xs text-muted font-body mt-1 line-clamp-2">
+                    <span className="block text-xs text-secondary font-body mt-1 line-clamp-2">
                       {p.description}
                     </span>
                   </Link>

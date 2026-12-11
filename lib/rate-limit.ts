@@ -56,7 +56,13 @@ export function getIP(request: Request): string {
   return request.headers.get("x-real-ip") ?? "unknown"
 }
 
-export async function checkRateLimit(request: Request, name: string, config: RateLimitConfig) {
+/** Limits per client IP, or per `identifier` when given (e.g. one shared bucket for everyone). */
+export async function checkRateLimit(
+  request: Request,
+  name: string,
+  config: RateLimitConfig,
+  identifier?: string,
+) {
   let limiter = limiters.get(name)
   if (!limiter) {
     const redisUrl = process.env.UPSTASH_REDIS_REST_URL
@@ -91,6 +97,5 @@ export async function checkRateLimit(request: Request, name: string, config: Rat
     limiters.set(name, limiter)
   }
 
-  const ip = getIP(request)
-  return limiter(ip)
+  return limiter(identifier ?? getIP(request))
 }

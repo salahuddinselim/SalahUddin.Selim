@@ -77,7 +77,7 @@ export default async function Home() {
   return (
     <main>
       <HeroSection />
-      <WhyHireMe />
+      <WhyHireMe projectCount={allProjects.length} />
       <ResearchSection />
       <ProjectsPreview projects={allProjects} />
       <AboutPreview education={education} profile={profile} />

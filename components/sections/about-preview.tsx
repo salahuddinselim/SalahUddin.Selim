@@ -27,7 +27,7 @@ export function AboutPreview({
   const firstName = name.split(" ")[0]
   const bio =
     profile?.bio?.trim() ||
-    "Aspiring data analyst turning data into insight — available for internships and research roles."
+    "Aspiring data analyst turning data into insight — open to data analyst, research assistant, and AI/ML engineer roles."
   const tagline = profile?.tagline?.trim()
   const location = profile?.location?.trim() || "Dhaka, Bangladesh"
 

@@ -41,6 +41,10 @@ import {
   SiCodeforces,
   SiStreamlit,
   SiOpenjdk,
+  SiPytorch,
+  SiScikitlearn,
+  SiPandas,
+  SiLaravel,
 } from "react-icons/si"
 
 type IconComponent = LucideIcon | FC<SVGProps<SVGSVGElement>>
@@ -84,6 +88,10 @@ export const iconMap: Record<string, IconComponent> = {
   postgres: SiPostgresql,
   firebase: SiFirebase,
   intellij: SiIntellijidea,
+  pytorch: SiPytorch,
+  scikitlearn: SiScikitlearn,
+  pandas: SiPandas,
+  laravel: SiLaravel,
   flask: FaFlask,
   django: SiDjango,
   nodejs: SiNodedotjs,

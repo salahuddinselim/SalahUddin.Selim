@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import type { SanityProfile } from "@/types"
 
-const roles = ["DATA ANALYST", "DEVELOPER", "RESEARCHER", "BUILDER"]
+const roles = ["DATA ANALYST", "AI/ML ENGINEER", "RESEARCHER", "DEVELOPER"]
 
 export function HeroContent({ profile }: { profile: SanityProfile | null }) {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -36,7 +36,7 @@ export function HeroContent({ profile }: { profile: SanityProfile | null }) {
       {/* Bio */}
       <p className="text-[rgba(255,255,255,0.65)] font-body leading-relaxed max-w-md text-base mb-5">
         {profile?.bio ??
-          "Aspiring data analyst turning data into insight — available for internships and research roles."}
+          "Aspiring data analyst turning data into insight — open to data analyst, research assistant, and AI/ML engineer roles."}
       </p>
 
       {/* Cycling role word */}

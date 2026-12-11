@@ -245,7 +245,7 @@ export function ExperienceSection({
             Experience
           </h2>
           <p className="mt-3 max-w-md text-sm text-[rgba(255,255,255,0.5)]">
-            Leadership roles bridging technical execution and team collaboration.
+            Data science work, plus teamwork and leadership from university group projects.
           </p>
         </motion.div>
 

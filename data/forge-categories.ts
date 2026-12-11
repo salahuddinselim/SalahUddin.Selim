@@ -24,6 +24,11 @@ export const categoryDefaults: Record<
     description: "Server-side, databases, and API development.",
     color: "#22C55E",
   },
+  ml: {
+    heading: "Data & ML",
+    description: "Data analysis, machine learning, and deep learning.",
+    color: "#F472B6",
+  },
   iot: {
     heading: "Hardware & IoT",
     description:
@@ -32,8 +37,7 @@ export const categoryDefaults: Record<
   },
   tools: {
     heading: "Tools & Concepts",
-    description:
-      "Version control, IDEs, and software engineering concepts used across projects.",
+    description: "Version control, IDEs, and software engineering concepts used across projects.",
     color: "#EAB308",
   },
   design: {

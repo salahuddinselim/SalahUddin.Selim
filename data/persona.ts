@@ -1,6 +1,6 @@
 export const personaSectionCopy = {
   eyecatch: "WHO I AM",
-  heading: "Personal",
+  heading: "About Me",
   greeting: "Hi, I'm Salah Uddin",
   location: "Dhaka, Bangladesh",
   graduation: "UIU · 2026",
@@ -11,10 +11,10 @@ export const personaSectionCopy = {
 }
 
 export const personaStats = [
-  { value: "5+", label: "Projects Built", color: "#00D9FF" },
+  { value: "17", label: "Projects Built", color: "#00D9FF" },
   { value: "—", label: "GitHub Repos", color: "#0891B2" },
   { value: "3.79", label: "CGPA / 4.0", color: "#22C55E" },
-  { value: "137+", label: "Credits Earned", color: "#F97316" },
+  { value: "137", label: "Credits Earned", color: "#F97316" },
   { value: "2x", label: "Perfect GPA", color: "#EAB308" },
 ]
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import nextDynamic from "next/dynamic"
-import { getSocialLinks, getEducation } from "@/lib/sanity/fetch"
+import { getSocialLinks, getEducation, getProjects } from "@/lib/sanity/fetch"
 import { fallbackSocials, pageMeta } from "@/data"
 
 export const metadata: Metadata = pageMeta.persona
@@ -12,13 +12,14 @@ const PersonaSection = nextDynamic(
 )
 
 export default async function PersonaPage() {
-  const [socials, education] = await Promise.all([
+  const [socials, education, projects] = await Promise.all([
     getSocialLinks().catch(() => fallbackSocials),
     getEducation().catch(() => []),
+    getProjects().catch(() => []),
   ])
   return (
     <main className="min-h-screen pt-28">
-      <PersonaSection socials={socials} education={education} />
+      <PersonaSection socials={socials} education={education} projectCount={projects.length} />
     </main>
   )
 }

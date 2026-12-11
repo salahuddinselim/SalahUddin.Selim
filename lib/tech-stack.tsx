@@ -14,18 +14,26 @@ import {
   SiArduino,
   SiIntellijidea,
   SiCodeforces,
+  SiPandas,
+  SiScikitlearn,
+  SiPytorch,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiLaravel,
 } from "react-icons/si"
 
 export type TechTier = "Core" | "Working" | "Learning"
 
 export interface TechStackItem {
   name: string
-  category: "languages" | "frontend" | "backend" | "iot" | "tools"
+  category: "languages" | "frontend" | "backend" | "iot" | "tools" | "ml"
   brandColor: string
   textColor?: string
   icon: IconType
-  tier: TechTier
-  lastUsed: string
+  tier?: TechTier
+  lastUsed?: string
   projects: Array<{ label: string; href: string }>
 }
 
@@ -203,5 +211,63 @@ export const TECH_STACK: TechStackItem[] = [
     tier: "Working",
     lastUsed: "June 2026",
     projects: [{ label: "DSA Problem Sets", href: "/projects" }],
+  },
+  {
+    name: "pandas",
+    category: "ml",
+    brandColor: "#E70488",
+    icon: SiPandas,
+    projects: [{ label: "CodeAlpha Data Science", href: "/projects" }],
+  },
+  {
+    name: "scikit-learn",
+    category: "ml",
+    brandColor: "#F7931E",
+    icon: SiScikitlearn,
+    projects: [{ label: "CodeAlpha Data Science", href: "/projects" }],
+  },
+  {
+    name: "PyTorch",
+    category: "ml",
+    brandColor: "#EE4C2C",
+    icon: SiPytorch,
+    projects: [{ label: "CodeAlpha Data Science", href: "/projects" }],
+  },
+  {
+    name: "TypeScript",
+    category: "languages",
+    brandColor: "#3178C6",
+    icon: SiTypescript,
+    projects: [{ label: "GitVision", href: "/projects" }],
+  },
+  {
+    name: "React",
+    category: "frontend",
+    brandColor: "#61DAFB",
+    textColor: "#0B1220",
+    icon: SiReact,
+    projects: [{ label: "GitVision", href: "/projects" }],
+  },
+  {
+    name: "Next.js",
+    category: "frontend",
+    brandColor: "#F8FAFC",
+    textColor: "#0B1220",
+    icon: SiNextdotjs,
+    projects: [{ label: "Bornly", href: "/projects" }],
+  },
+  {
+    name: "Tailwind CSS",
+    category: "frontend",
+    brandColor: "#06B6D4",
+    icon: SiTailwindcss,
+    projects: [{ label: "Hishab", href: "/projects" }],
+  },
+  {
+    name: "Laravel",
+    category: "backend",
+    brandColor: "#FF2D20",
+    icon: SiLaravel,
+    projects: [{ label: "SwasthoLink", href: "/projects" }],
   },
 ]

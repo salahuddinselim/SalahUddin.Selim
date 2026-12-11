@@ -1,14 +1,14 @@
 export const currentFocusCopy = {
   eyebrow: "RIGHT NOW",
   heading: "Current Focus",
-  description:
-    "Actively seeking data analyst internships and research roles — here's where my energy is going.",
+  description: "Open to Data Analyst, Research Assistant, and AI/ML Engineer roles.",
 }
 
 export const currentFocusTags = [
-  "Open to Data Analyst Internships",
+  "Data Analyst",
+  "Research Assistant",
+  "AI/ML Engineer",
   "Python & SQL",
-  "AI Research",
   "Full Stack Development",
   "Competitive Programming",
   "Open Source Contributor",
