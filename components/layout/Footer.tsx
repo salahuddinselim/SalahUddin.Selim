@@ -4,7 +4,6 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import { Eye, Image, Activity } from "lucide-react"
 import { useVisitorPanel } from "@/components/analytics/visitor-context"
-import { LiquidRipple } from "@/components/ui/liquid-ripple"
 
 const pills = [
   { label: "Visitors", href: null, icon: Eye, action: "panel" as const },
@@ -65,29 +64,20 @@ export function Footer() {
           {pills.map((pill, i) => {
             const Icon = pill.icon
             const body = (
-              <LiquidRipple className="transition-transform duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 active:scale-[0.97]">
-                <span
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-200 border bg-cyan-400/[0.04] text-cyan-300/90 shadow-[inset_0_1px_0_rgba(0,217,255,0.1)] hover:shadow-[0_0_25px_rgba(0,217,255,0.2),inset_0_0_20px_rgba(0,217,255,0.06)]"
-                  style={{ borderColor: "rgba(0,217,255,0.30)" }}
-                >
-                  <Icon size={13} />
-                  {pill.label}
-                </span>
-              </LiquidRipple>
+              <>
+                <Icon size={14} aria-hidden />
+                {pill.label}
+              </>
             )
 
             return (
               <motion.div key={pill.label} custom={i} variants={pillVariants}>
                 {pill.action === "panel" ? (
-                  <button
-                    type="button"
-                    onClick={openPanel}
-                    className="p-0 border-0 bg-transparent cursor-pointer"
-                  >
+                  <button type="button" onClick={openPanel} className="btn-secondary btn-sm">
                     {body}
                   </button>
                 ) : (
-                  <Link href={pill.href!} className="no-underline">
+                  <Link href={pill.href!} className="btn-secondary btn-sm">
                     {body}
                   </Link>
                 )}

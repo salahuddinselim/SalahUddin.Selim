@@ -199,7 +199,7 @@ export function InfernapeChat({ open, onClose }: InfernapeChatProps) {
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleQuestion(q)}
                     disabled={loading}
-                    className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:border-cyan-400/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="btn-chip text-left text-xs! disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {q}
                   </motion.button>
@@ -220,7 +220,7 @@ export function InfernapeChat({ open, onClose }: InfernapeChatProps) {
                   type="submit"
                   disabled={loading || !draft.trim()}
                   aria-label="Send question"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-400 text-black transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="btn-primary h-11 w-11 shrink-0 p-0! disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <SendHorizontal size={16} />
                 </button>

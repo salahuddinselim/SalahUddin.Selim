@@ -16,7 +16,7 @@ export default async function ForgePage() {
   }
 
   return (
-    <main className="min-h-screen pt-28 relative">
+    <main className="min-h-screen pt-28 md:pt-32 relative">
       <ForgeSection skills={skills} />
     </main>
   )

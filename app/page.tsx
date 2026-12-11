@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { HeroSection } from "@/components/sections/hero-section"
-import { ResearchSection } from "@/components/sections/research-section"
 import { WhyHireMe } from "@/components/sections/why-hire-me"
+import { ProjectsPreview } from "@/components/sections/projects-preview"
+import { AboutPreview } from "@/components/sections/about-preview"
+import { ExperienceSection } from "@/components/sections/experience-section"
 import nextDynamic from "next/dynamic"
 import {
   getProjects,
@@ -19,26 +21,6 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = "force-static"
-
-const ProjectsPreview = nextDynamic(
-  () => import("@/components/sections/projects-preview").then((mod) => mod.ProjectsPreview),
-  { loading: () => <div className="min-h-[400px] animate-pulse bg-white/5 rounded-2xl m-8" /> },
-)
-
-const AboutPreview = nextDynamic(
-  () => import("@/components/sections/about-preview").then((mod) => mod.AboutPreview),
-  { loading: () => <div className="min-h-[400px] animate-pulse bg-white/5 rounded-2xl m-8" /> },
-)
-
-const ExperienceSection = nextDynamic(
-  () => import("@/components/sections/experience-section").then((mod) => mod.ExperienceSection),
-  { loading: () => <div className="min-h-[400px] animate-pulse bg-white/5 rounded-2xl m-8" /> },
-)
-
-const AcademicJourney = nextDynamic(
-  () => import("@/components/sections/academic-journey").then((mod) => mod.AcademicJourney),
-  { loading: () => <div className="min-h-[400px] animate-pulse bg-white/5 rounded-2xl m-8" /> },
-)
 
 const ContactSection = nextDynamic(
   () => import("@/components/sections/contact-section").then((mod) => mod.ContactSection),
@@ -78,11 +60,9 @@ export default async function Home() {
     <main>
       <HeroSection />
       <WhyHireMe projectCount={allProjects.length} />
-      <ResearchSection />
       <ProjectsPreview projects={allProjects} />
-      <AboutPreview education={education} profile={profile} />
+      <AboutPreview profile={profile} />
       <ExperienceSection experience={experience} education={education} />
-      <AcademicJourney education={education} />
       <ContactSection socials={socials} email={email} />
     </main>
   )

@@ -1,6 +1,6 @@
 export default function ProjectsLoading() {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <section className="relative w-full py-24 sm:py-32 px-4">
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center gap-3 mb-10">

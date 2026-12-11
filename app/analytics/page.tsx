@@ -21,7 +21,7 @@ export const dynamic = "force-static"
 
 export default function AnalyticsPage() {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <MonitorSection />
     </main>
   )

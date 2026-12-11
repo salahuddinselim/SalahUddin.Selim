@@ -3,7 +3,6 @@
 import { useCallback, useState } from "react"
 import { motion } from "framer-motion"
 import { ExternalLink } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { GitHubStats } from "@/components/ui/github-stats"
 import type { SocialLinkData, EducationData } from "@/lib/sanity/fetch"
 import { getSocialIcon } from "@/lib/sanity/icon-map"
@@ -297,7 +296,7 @@ export function PersonaSection({
       {/* Find Me On */}
       <motion.div variants={itemVariants} initial="hidden" animate="visible">
         <h2 className="font-heading font-bold text-white mb-4">{personaSectionCopy.findMeOn}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="flex flex-wrap gap-2.5">
           {socials.map((s) => {
             const Icon = getSocialIcon(s.icon)
             return (
@@ -306,22 +305,10 @@ export function PersonaSection({
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  "group relative overflow-hidden flex flex-col gap-2.5 p-4 rounded-2xl border transition-all duration-200",
-                  "border-white/10 bg-white/[0.05]",
-                  "hover:border-accent/30 hover:bg-accent/[0.05] hover:-translate-y-0.5",
-                )}
-                style={{ backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+                className="btn-secondary"
               >
-                <Icon className="w-4 h-4 text-[rgba(255,255,255,0.65)] group-hover:text-accent transition-colors" />
-                <div>
-                  <div className="text-[rgba(255,255,255,0.75)] group-hover:text-white text-xs font-semibold transition-colors">
-                    {s.name}
-                  </div>
-                  <div className="hidden sm:block text-[rgba(255,255,255,0.3)] text-[10px] font-mono mt-0.5 truncate">
-                    {s.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                  </div>
-                </div>
+                <Icon size={16} aria-hidden />
+                {s.name}
               </a>
             )
           })}

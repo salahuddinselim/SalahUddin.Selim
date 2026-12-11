@@ -104,10 +104,23 @@ function generateWireframe(): { rings: WireframePoint[][]; meridians: WireframeP
   return { rings, meridians }
 }
 
-// Bumped from 0.38/22 -> more items (19, up from 10) on the same sphere
-// meant more frequent badge-to-badge overlap at the old spacing.
-const SPHERE_RADIUS = 0.44
+// The globe leaves room around it, because badges float outside its edge.
+const SPHERE_RADIUS = 0.39
 const BADGE_RADIUS = 19
+// Wide screens have room for a wider spread and bigger badges.
+const LARGE_STAGE = 600
+const LAYOUT = {
+  small: { spreadX: 1.12, spreadY: 1.1, badge: 1 },
+  large: { spreadX: 1.42, spreadY: 1.14, badge: 1.45 },
+}
+
+/** Lightens a brand colour until it is readable on the near-black badge. */
+function readableOnDark(hex: string): string {
+  const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const luminance = (0.299 * channels[0] + 0.587 * channels[1] + 0.114 * channels[2]) / 255
+  const mix = Math.max(0, (0.6 - luminance) / (1 - luminance))
+  return `rgb(${channels.map((v) => Math.round(v + (255 - v) * mix)).join(",")})`
+}
 
 export function TagCloud({ items, categoryColors, onTagClick, className = "" }: TagCloudProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -139,6 +152,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
   const maxFpsRef = useRef(60)
   const isMobileRef = useRef(false)
   const isLowPowerRef = useRef(false)
+  const onScreenRef = useRef(true)
   const onTagClickRef = useRef(onTagClick)
 
   useEffect(() => {
@@ -155,7 +169,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       name: item.name,
       category: item.category,
       color: item.brandColor || categoryColors[item.category] || "#00D9FF",
-      textColor: item.textColor || item.brandColor || categoryColors[item.category] || "#E2E8F0",
+      textColor: readableOnDark(item.brandColor || categoryColors[item.category] || "#00D9FF"),
       label: item.name || item.initials || item.name.slice(0, 2).toUpperCase(),
       iconName: item.iconName,
     }))
@@ -253,6 +267,12 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
     const ro = new ResizeObserver(resize)
     ro.observe(container)
 
+    // No drawing while the globe is scrolled out of view.
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreenRef.current = entry.isIntersecting
+    })
+    visibility.observe(container)
+
     function drawSphereWireframe(
       radius: number,
       cx: number,
@@ -262,8 +282,8 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       ctx.save()
 
       // Draw latitude rings
-      ctx.strokeStyle = "rgba(0, 242, 254, 0.15)"
-      ctx.lineWidth = 1.5
+      ctx.strokeStyle = "rgba(0, 217, 255, 0.42)"
+      ctx.lineWidth = 1
 
       for (const ring of rings) {
         ctx.beginPath()
@@ -284,7 +304,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       }
 
       // Draw longitude meridians
-      ctx.strokeStyle = "rgba(0, 242, 254, 0.12)"
+      ctx.strokeStyle = "rgba(0, 217, 255, 0.34)"
       ctx.lineWidth = 1
 
       for (const meridian of meridians) {
@@ -318,32 +338,30 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       iconCanvas?: HTMLCanvasElement,
       iconLoaded?: boolean,
     ): { width: number; height: number } | null {
+      scale *= sizeRef.current.w >= LARGE_STAGE ? LAYOUT.large.badge : LAYOUT.small.badge
       const r = BADGE_RADIUS * scale
       if (r < 3) return null
       const hasIcon = iconCanvas && iconLoaded
-      const pillH = r * 1.3
+      const pillH = r * 1.4
       const fontSize = Math.max(8, Math.round(10 * scale))
       const textApproxW = Math.max(
         fontSize * 2.6,
-        Math.min(fontSize * 9.5, label.length * fontSize * 0.58),
+        Math.min(fontSize * 9.5, label.length * fontSize * 0.62),
       )
       const horizontalPad = pillH * 0.34
-      const iconSize = pillH * 0.62
+      const iconSize = pillH * 0.74
       const gap = pillH * 0.24
       const pillW = hasIcon
         ? horizontalPad + iconSize + gap + textApproxW + horizontalPad
         : horizontalPad + textApproxW + horizontalPad
-      const pillR = pillH / 2
+      const pillR = pillH * 0.4
 
       ctx.save()
       ctx.translate(cx, cy)
       ctx.globalAlpha = opacity
 
-      // glassmorphism background — same light glass recipe used site-wide
-      // (bg-white/[0.06] equivalent); the old rgba(10,15,30,0.6) dark-navy
-      // fill read as a near-solid black chip against the dark starfield,
-      // especially for front-facing badges where opacity approaches 1.
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)"
+      // Near-opaque navy, so the globe lines do not run through the label.
+      ctx.fillStyle = "rgba(4, 14, 24, 0.92)"
 
       ctx.beginPath()
       ctx.roundRect(-pillW / 2, -pillH / 2, pillW, pillH, pillR)
@@ -371,14 +389,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
         const iconX = -pillW / 2 + horizontalPad
         const iconY = -iconSize / 2
         ctx.globalAlpha = opacity
-        // Clip icon to circle to prevent square icon backgrounds from showing
-        ctx.save()
-        ctx.beginPath()
-        const iconR = iconSize / 2
-        ctx.arc(iconX + iconR, 0, iconR, 0, Math.PI * 2)
-        ctx.clip()
         ctx.drawImage(iconCanvas, iconX, iconY, iconSize, iconSize)
-        ctx.restore()
         ctx.globalAlpha = opacity
 
         // text on the right of icon
@@ -387,7 +398,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
         ctx.globalAlpha = opacity
         ctx.textAlign = "left"
         ctx.textBaseline = "middle"
-        ctx.font = `600 ${fontSize}px "Inter", "DM Sans", system-ui, sans-serif`
+        ctx.font = `700 ${fontSize}px "JetBrains Mono", ui-monospace, monospace`
         ctx.fillText(label, textX, 1)
       } else {
         // centered text fallback
@@ -395,7 +406,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
         ctx.globalAlpha = opacity
         ctx.textAlign = "center"
         ctx.textBaseline = "middle"
-        ctx.font = `600 ${fontSize}px "Inter", "DM Sans", system-ui, sans-serif`
+        ctx.font = `700 ${fontSize}px "JetBrains Mono", ui-monospace, monospace`
         ctx.fillText(label, 0, 1)
       }
 
@@ -412,6 +423,10 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
         return
       }
       lastFrameTs = ts
+      if (!onScreenRef.current) {
+        rafRef.current = requestAnimationFrame(render)
+        return
+      }
 
       const { w, h } = sizeRef.current
       const radius = Math.min(w, h) * SPHERE_RADIUS
@@ -444,21 +459,46 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       drawSphereWireframe(radius, cx, cy, rot)
 
       // Sort tags by z-depth (back to front)
+      const { spreadX, spreadY } = w >= LARGE_STAGE ? LAYOUT.large : LAYOUT.small
       const sorted = tagsRef.current
         .map((tag) => {
           const r = rotate3D(tag.x, tag.y, tag.z, rot.x, rot.y)
-          return { ...tag, rx: r.x, ry: r.y, rz: r.z }
+          return {
+            ...tag,
+            rz: r.z,
+            sx: cx + r.x * radius * spreadX,
+            sy: cy + r.y * radius * spreadY,
+          }
         })
         .sort((a, b) => a.rz - b.rz)
+
+      // Faint threads join skills of the same category.
+      ctx.lineWidth = 1
+      const previous = new Map<string, { sx: number; sy: number; rz: number }>()
+      for (const tag of [...sorted].sort((a, b) => a.idx - b.idx)) {
+        const from = previous.get(tag.category)
+        if (from) {
+          ctx.globalAlpha = 0.06 + ((from.rz + tag.rz + 2) / 4) * 0.2
+          ctx.strokeStyle = tag.color
+          ctx.beginPath()
+          ctx.moveTo(from.sx, from.sy)
+          ctx.lineTo(tag.sx, tag.sy)
+          ctx.stroke()
+        }
+        previous.set(tag.category, tag)
+      }
+      ctx.globalAlpha = 1
 
       // Draw badges -- the sphere always renders every skill at full
       // brightness; category filtering only affects the list below it.
       hitRegionsRef.current = []
       for (const tag of sorted) {
-        const sx = cx + tag.rx * radius
-        const sy = cy + tag.ry * radius
-        const scale = (tag.rz + 1) / 2
-        const opacity = Math.max(0.1, Math.min(1, 0.35 + scale * 0.65))
+        const scale = 0.62 + ((tag.rz + 1) / 2) * 0.38
+        const opacity = 0.28 + ((tag.rz + 1) / 2) * 0.72
+        // Keep badges inside the canvas on narrow screens.
+        const edge = Math.min(w / 2, 62 * scale)
+        const sx = Math.max(edge, Math.min(w - edge, tag.sx))
+        const sy = tag.sy
 
         const iconCanvas = iconCanvasesRef.current.get(tag.idx)
         const iconLoaded = iconLoadedRef.current.get(tag.idx)
@@ -586,6 +626,7 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
       isActive = false
       cancelAnimationFrame(rafRef.current)
       ro.disconnect()
+      visibility.disconnect()
       reducedMotionQuery.removeEventListener("change", setMotionPrefs)
       mobileQuery.removeEventListener("change", setMotionPrefs)
       canvas.removeEventListener("mousedown", onMouseDown)
@@ -612,8 +653,8 @@ export function TagCloud({ items, categoryColors, onTagClick, className = "" }: 
         className="w-full h-full rounded-xl"
         aria-label="3D skill tag cloud"
       />
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none">
-        <span className="text-[10px] font-mono tracking-[0.2em] text-white/15">
+      <div className="absolute -bottom-4 left-1/2 whitespace-nowrap -translate-x-1/2 pointer-events-none">
+        <span className="text-[10px] font-mono tracking-[0.2em] text-white/55">
           ⊕ DRAG TO ROTATE
         </span>
       </div>

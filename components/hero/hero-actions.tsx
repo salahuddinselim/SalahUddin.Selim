@@ -69,20 +69,14 @@ export function HeroActions() {
           aria-expanded={cvOpen}
           aria-controls="cv-dropdown"
           className={cn(
-            "inline-flex items-center justify-center gap-2.5",
-            "w-full sm:w-auto min-h-[48px] sm:min-h-[52px] min-w-0 sm:min-w-[180px]",
-            "px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl",
-            "bg-transparent text-white/80",
-            "text-sm sm:text-base font-semibold font-body",
-            "border-2 border-white/20",
-            "transition-all duration-300",
-            "hover:bg-white/5 hover:text-white hover:border-white/40 hover:scale-[1.03]",
-            "active:scale-[0.97]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]",
+            "btn-beam w-full sm:w-auto min-h-[48px] sm:min-h-[52px] min-w-0 sm:min-w-[180px]",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]",
           )}
         >
-          <FileText size={18} />
-          Resume &amp; CV
+          <span className="btn-beam-face px-6 text-sm font-semibold sm:px-8 sm:text-base">
+            <FileText size={18} />
+            Resume &amp; CV
+          </span>
         </button>
 
         {cvOpen && (

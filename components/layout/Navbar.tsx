@@ -165,7 +165,7 @@ export function Navbar() {
         </Link>
 
         <nav
-          className="hidden md:flex items-center gap-0.5 lg:gap-1 overflow-x-auto scrollbar-none"
+          className="hidden xl:flex items-center gap-0.5 lg:gap-1 overflow-x-auto scrollbar-none"
           aria-label="Main navigation"
         >
           {navItems.map((item) => {
@@ -180,8 +180,8 @@ export function Navbar() {
                 className={cn(
                   "relative rounded-full px-3 lg:px-4 py-2 lg:py-2 text-xs lg:text-sm font-semibold uppercase tracking-[0.15em] lg:tracking-[0.20em] transition-all duration-200 overflow-hidden whitespace-nowrap",
                   isActive
-                    ? "text-white/90 bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                    : "text-white/50 hover:bg-white/5 hover:text-white/80",
+                    ? "text-accent! bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    : "text-white/75! hover:bg-white/5 hover:text-accent!",
                 )}
               >
                 <LiquidRipple>{item.label}</LiquidRipple>
@@ -208,7 +208,7 @@ export function Navbar() {
 
           <motion.button
             ref={mobileToggleRef}
-            className="flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-all duration-200 hover:bg-white/10"
+            className="flex xl:hidden h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition-all duration-200 hover:bg-white/10"
             onClick={() => setMobileOpen(!mobileOpen)}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -229,7 +229,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Close navigation menu"
-            className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm xl:hidden"
             onClick={() => setMobileOpen(false)}
           />
         )}
@@ -279,8 +279,8 @@ export function Navbar() {
                       className={cn(
                         "rounded-2xl px-4 min-h-[44px] flex items-center text-sm font-semibold uppercase tracking-wider transition-all duration-200",
                         isActive
-                          ? "text-white/90 bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                          : "text-white/50 hover:bg-white/5 hover:text-white/80",
+                          ? "text-accent! bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                          : "text-white/75! hover:bg-white/5 hover:text-accent!",
                       )}
                     >
                       <span className="flex items-center gap-2.5">

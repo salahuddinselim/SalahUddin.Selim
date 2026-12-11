@@ -18,10 +18,10 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
         <div className="flex items-center justify-center gap-3 mt-8">
-          <Link href="/" className="btn-primary text-sm px-4 py-2">
+          <Link href="/" className="btn-primary">
             Go Home
           </Link>
-          <Link href="/projects" className="btn-secondary text-sm px-4 py-2">
+          <Link href="/projects" className="btn-secondary">
             View Projects
           </Link>
         </div>

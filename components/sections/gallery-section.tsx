@@ -4,14 +4,9 @@ import { useMemo, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { ArrowLeft, Image as ImageIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { GalleryTile } from "@/components/sections/gallery-tile"
 import type { GalleryImageData } from "@/lib/sanity/fetch"
-import { gallerySectionCopy, galleryCategoryColors } from "@/data"
-
-function getCategoryColor(cat: string): string {
-  return galleryCategoryColors[cat] ?? "#00D9FF"
-}
+import { gallerySectionCopy } from "@/data"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -61,10 +56,7 @@ export function GallerySection({ images }: { images: GalleryImageData[] }) {
         transition={{ duration: 0.4, delay: 0.1 }}
         className="mb-6"
       >
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.25em] text-white/40 transition-all duration-200 hover:text-cyan-400/60"
-        >
+        <Link href="/" className="btn-secondary btn-sm">
           <ArrowLeft size={12} />
           {gallerySectionCopy.backLabel}
         </Link>
@@ -97,7 +89,6 @@ export function GallerySection({ images }: { images: GalleryImageData[] }) {
         >
           {categories.map((cat) => {
             const isActive = activeCategory === cat.id
-            const color = cat.id === "All" ? "#00D9FF" : getCategoryColor(cat.id)
             return (
               <motion.button
                 key={cat.id}
@@ -114,22 +105,11 @@ export function GallerySection({ images }: { images: GalleryImageData[] }) {
                   setActiveCategory(cat.id)
                   setActiveImage(null)
                 }}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-200",
-                  isActive
-                    ? "border shadow-[0_0_15px_rgba(0,217,255,0.06)]"
-                    : "border border-white/[0.06] text-white/35 hover:text-white/70 hover:border-white/10",
-                )}
-                style={
-                  isActive
-                    ? { borderColor: `${color}40`, backgroundColor: `${color}10`, color }
-                    : undefined
-                }
+                aria-pressed={isActive}
+                className="btn-chip"
               >
                 {cat.id}
-                <span className={cn("tabular-nums", isActive ? "opacity-80" : "text-white/50")}>
-                  {cat.count}
-                </span>
+                <span className="font-mono text-[11px] opacity-75">{cat.count}</span>
               </motion.button>
             )
           })}

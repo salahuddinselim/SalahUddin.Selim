@@ -1,6 +1,6 @@
 export default function ForgeLoading() {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <div className="relative min-h-screen pb-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">

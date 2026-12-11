@@ -6,6 +6,7 @@ import { useEffect, useState, startTransition } from "react"
 const SpaceBackground = dynamic(() => import("./space-background").then((m) => m.SpaceBackground), {
   ssr: false,
 })
+const Galaxy = dynamic(() => import("./galaxy").then((m) => m.Galaxy), { ssr: false })
 
 export function SpaceBackgroundWrapper() {
   const [showBackground, setShowBackground] = useState(false)
@@ -27,5 +28,12 @@ export function SpaceBackgroundWrapper() {
     }
   }, [])
 
-  return showBackground ? <SpaceBackground /> : null
+  // The starfield redraws every frame, so it stays off phones and weak PCs. The
+  // galaxy is compositor-only and runs everywhere.
+  return (
+    <>
+      {showBackground && <SpaceBackground />}
+      <Galaxy />
+    </>
+  )
 }

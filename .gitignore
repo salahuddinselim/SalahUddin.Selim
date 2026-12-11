@@ -44,7 +44,6 @@ skills-lock.json
 # lighthouse
 .lighthouseci/
 lhci-*.json
-lighthouserc.json
 
 # typescript
 *.tsbuildinfo

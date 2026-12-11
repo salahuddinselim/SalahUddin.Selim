@@ -8,7 +8,7 @@ import {
   type DeviceStat,
 } from "@/lib/sanity/write"
 import { checkRateLimit, getIP } from "@/lib/rate-limit"
-import { corsResponse, addCorsHeaders, requireSameOrigin } from "@/lib/cors"
+import { corsResponse, addCorsHeaders, isPrimaryOrigin, requireSameOrigin } from "@/lib/cors"
 
 const TIMEOUT_MS = 3500
 
@@ -68,6 +68,9 @@ export async function POST(request: NextRequest) {
   if (request.method === "OPTIONS") {
     return corsResponse(request)
   }
+
+  // Previews share the live Sanity dataset, so their visits are not counted.
+  if (!isPrimaryOrigin(request)) return NextResponse.json({ ok: true })
 
   const { success: allowed } = await checkRateLimit(request, "visit", {
     max: 120,

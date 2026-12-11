@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useEffect, useState, useCallback, startTransition } from "react"
-import { useSpring, useTransform, useMotionValue } from "framer-motion"
+import { motion, useSpring, useTransform, useMotionValue } from "framer-motion"
 
 function det(index: number, offset = 0): number {
   const x = Math.sin(index * 12345.6789 + offset * 9876.54321) * 10000
@@ -24,8 +24,8 @@ function generateConstellationStars(width: number, height: number, count: number
     stars.push({
       x: det(i) * width,
       y: det(i, 1) * height,
-      radius: det(i, 2) * 1.2 + 0.6,
-      opacity: det(i, 3) * 0.5 + 0.5,
+      radius: det(i, 2) * 0.9 + 0.4,
+      opacity: det(i, 3) * 0.5 + 0.25,
       hue: det(i, 4) < 0.3 ? 40 : det(i, 5) < 0.5 ? 200 : 0,
       twinkleSpeed: det(i, 6) * 2 + 1,
       twinkleDelay: det(i, 7) * Math.PI * 2,
@@ -93,6 +93,9 @@ export function SpaceBackground() {
   const offsetX = useTransform(smoothX, [-1, 1], [-8, 8])
   const offsetY = useTransform(smoothY, [-1, 1], [-8, 8])
 
+  const glowX = useSpring(-600, { stiffness: 60, damping: 20 })
+  const glowY = useSpring(-600, { stiffness: 60, damping: 20 })
+
   const [bigStars, setBigStars] = useState<BigStar[]>([])
   const [constellations, setConstellations] = useState<Array<[number, number, number, number]>>([])
 
@@ -103,10 +106,12 @@ export function SpaceBackground() {
       const ny = (e.clientY / window.innerHeight) * 2 - 1
       mouseX.set(nx)
       mouseY.set(ny)
+      glowX.set(e.clientX)
+      glowY.set(e.clientY)
     }
     window.addEventListener("mousemove", handleMouse)
     return () => window.removeEventListener("mousemove", handleMouse)
-  }, [mouseX, mouseY, isReducedMotion])
+  }, [mouseX, mouseY, glowX, glowY, isReducedMotion])
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -131,7 +136,7 @@ export function SpaceBackground() {
       const h = window.innerHeight
       startTransition(() => setSize({ width: w, height: h }))
       const isMobile = w < 768
-      const starCount = isMobile || isReducedMotion || isLowPower ? 40 : 120
+      const starCount = isMobile || isReducedMotion || isLowPower ? 40 : 90
       const stars = generateConstellationStars(w, h, starCount)
       startTransition(() => {
         setBigStars(stars)
@@ -284,6 +289,12 @@ export function SpaceBackground() {
         className="absolute inset-0"
         width={size.width}
         height={size.height}
+      />
+
+      {/* Layer 3: Soft light that trails the cursor */}
+      <motion.div
+        style={{ x: glowX, y: glowY }}
+        className="absolute -left-[260px] -top-[260px] h-[520px] w-[520px] bg-[radial-gradient(circle,rgba(0,217,255,0.09),transparent_65%)]"
       />
     </div>
   )

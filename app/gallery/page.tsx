@@ -14,7 +14,7 @@ const GallerySection = nextDynamic(
 export default async function GalleryPage() {
   const images = await getGalleryImages().catch(() => [])
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <GallerySection images={images} />
     </main>
   )

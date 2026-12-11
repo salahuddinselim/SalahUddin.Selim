@@ -7,13 +7,14 @@
 // completely hid the global constellation canvas (mounted once in the root
 // layout, painting behind all page content) for the entire hero -- the
 // site's one signature visual moment didn't show up until a visitor
-// scrolled past the fold. The veil is translucent now so the stars read
-// through at reduced strength: present from the first frame, still dim
-// enough to keep hero text at full contrast.
+// scrolled past the fold. It is now only tinted light and a faint grid, so the
+// galaxy and stars show through from the first frame.
 export function HeroVisualsShell() {
   return (
     <div className="absolute inset-0 pointer-events-none" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(72%_60%_at_50%_38%,rgba(0,217,255,0.08),transparent_72%),linear-gradient(180deg,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.5)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_65%_50%,rgba(0,217,255,0.07),transparent_70%),radial-gradient(40%_40%_at_20%_50%,rgba(167,139,250,0.06),transparent_65%)]" />
+      {/* Faint grid that fades out before the next section */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,217,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(0,217,255,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" />
     </div>
   )
 }

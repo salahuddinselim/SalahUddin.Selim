@@ -164,13 +164,7 @@ export function MonitorSection() {
             type="button"
             onClick={runDiagnostics}
             disabled={diagnosticsRunning}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-200 shrink-0",
-              "border border-cyan-400/30 bg-cyan-400/[0.06] text-cyan-300/90",
-              "hover:border-cyan-400/50 hover:bg-cyan-400/[0.1] hover:shadow-[0_0_25px_rgba(0,217,255,0.15)]",
-              diagnosticsRunning && "pointer-events-none opacity-60",
-            )}
-            style={{ borderRadius: 9999 }}
+            className="btn-secondary shrink-0 disabled:opacity-60"
           >
             <RefreshCw size={12} className={cn(diagnosticsRunning && "animate-spin")} />
             {diagnosticsRunning ? "Scanning..." : "Refresh"}

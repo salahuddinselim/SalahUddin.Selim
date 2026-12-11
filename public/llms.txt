@@ -15,6 +15,7 @@ Salah Uddin Selim is open to Data Analyst, Research Assistant, and AI/ML Enginee
 ## Site sections
 - [Home](https://salah-uddin-selim.vercel.app/): overview, current focus, and about
 - [Projects](https://salah-uddin-selim.vercel.app/projects): 22 projects across web, desktop, IoT, data science, and AI
+- [Research](https://salah-uddin-selim.vercel.app/research): research papers, final-year project, and applied ML studies
 - [Credentials](https://salah-uddin-selim.vercel.app/credentials): certifications and coursework
 - [Persona](https://salah-uddin-selim.vercel.app/persona): full profile and background
 - [Gallery](https://salah-uddin-selim.vercel.app/gallery): photos and visual work

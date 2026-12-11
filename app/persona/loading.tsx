@@ -1,6 +1,6 @@
 export default function PersonaLoading() {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <div className="relative min-h-screen px-4 sm:px-6 md:px-8 pb-24 max-w-[1200px] mx-auto">
         <div className="text-center mb-14">
           <div className="h-4 w-24 bg-white/5 rounded-full animate-pulse mx-auto mb-3" />

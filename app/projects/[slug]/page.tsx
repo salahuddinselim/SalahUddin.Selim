@@ -78,16 +78,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const related = await getRelatedProjects(project)
 
   return (
-    <main className="min-h-screen pt-28 pb-24">
+    <main className="min-h-screen pt-28 md:pt-32 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="max-w-3xl mx-auto px-6">
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors mb-8"
-        >
+        <Link href="/projects" className="btn-secondary btn-sm mb-6">
           <ArrowLeft size={14} />
           Back to Projects
         </Link>
@@ -149,7 +146,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary text-sm px-4 py-2"
+              className="btn-secondary"
             >
               <GitBranch size={14} />
               GitHub
@@ -160,7 +157,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-sm px-4 py-2"
+              className="btn-primary"
             >
               <ExternalLink size={14} />
               Live Demo

@@ -166,14 +166,14 @@ export function Turnstile({ onVerify, onExpire, onError, theme = "dark" }: Turns
         className={widgetError ? "hidden" : undefined}
       />
       {widgetError && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-error/20 bg-error/10 px-4 py-3">
-          <p className="text-xs text-error/90 font-body">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-error/25 bg-error/[0.06] px-4 py-2.5">
+          <p className="text-xs leading-relaxed text-red-300 font-body">
             Security check couldn&apos;t connect — check your connection and try again.
           </p>
           <button
             type="button"
             onClick={renderWidget}
-            className="shrink-0 text-xs font-medium text-error underline underline-offset-2 hover:text-error/80"
+            className="min-h-8 shrink-0 rounded-full border border-error/30 px-3 text-xs! font-medium text-red-300 transition-colors duration-300 hover:bg-error/15"
           >
             Retry
           </button>

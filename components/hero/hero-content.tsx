@@ -2,11 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import type { SanityProfile } from "@/types"
 
 const roles = ["DATA ANALYST", "AI/ML ENGINEER", "RESEARCHER", "DEVELOPER"]
 
-export function HeroContent({ profile }: { profile: SanityProfile | null }) {
+export function HeroContent() {
   const [roleIndex, setRoleIndex] = useState(0)
 
   useEffect(() => {
@@ -18,41 +17,37 @@ export function HeroContent({ profile }: { profile: SanityProfile | null }) {
 
   return (
     <div className="flex flex-col items-start text-left w-full">
-      {/* Role identifier */}
-      <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-accent/60 mb-5">
-        CSE &nbsp;·&nbsp; DATA ANALYTICS &nbsp;·&nbsp; ENGINEERING
-      </p>
-
-      {/* Name — split across two lines like the reference */}
-      <h1 className="font-heading font-bold mb-3 leading-[1.0]">
-        <span className="block text-foreground" style={{ fontSize: "clamp(3rem, 8vw, 76px)" }}>
-          Salah Uddin
-        </span>{" "}
-        <span className="block text-accent" style={{ fontSize: "clamp(3rem, 8vw, 76px)" }}>
+      <h1
+        className="font-heading font-bold leading-[1.02]"
+        style={{ fontSize: "clamp(3.1rem, 8vw, 88px)" }}
+      >
+        <span className="block text-foreground">Salah Uddin</span>{" "}
+        <span className="block w-fit bg-gradient-to-r from-accent to-violet-400 bg-clip-text text-transparent">
           Selim
         </span>
       </h1>
 
-      {/* Bio */}
-      <p className="text-[rgba(255,255,255,0.65)] font-body leading-relaxed max-w-md text-base mb-5">
-        {profile?.bio ??
-          "Aspiring data analyst turning data into insight — open to data analyst, research assistant, and AI/ML engineer roles."}
+      <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.22em] text-foreground/60">
+        Data Analysis <span className="text-accent">&nbsp;·&nbsp;</span> ML{" "}
+        <span className="text-accent">&nbsp;·&nbsp;</span> Full-Stack
+      </p>
+
+      <p className="mt-6 max-w-md text-balance font-body text-base leading-relaxed text-foreground/70">
+        Turning <strong className="font-semibold text-foreground">raw data into decisions</strong> —
+        from cleaning and modelling to the full-stack apps that put results in people&apos;s hands.
       </p>
 
       {/* Cycling role word */}
-      <div className="h-14 sm:h-16 overflow-hidden flex items-center mb-2">
-        <AnimatePresence mode="wait">
+      <div className="mt-5 flex h-16 items-center overflow-hidden sm:h-20">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.p
             key={roleIndex}
             initial={{ y: 28, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -28, opacity: 0 }}
             transition={{ duration: 0.32, ease: "easeOut" }}
-            className="font-heading font-bold tracking-[0.12em]"
-            style={{
-              fontSize: "clamp(1.75rem, 5vw, 46px)",
-              color: "#f59e0b",
-            }}
+            className="whitespace-nowrap bg-gradient-to-r from-amber-500 to-accent bg-clip-text font-heading font-bold text-transparent"
+            style={{ fontSize: "clamp(2.2rem, 10vw, 64px)" }}
           >
             {roles[roleIndex]}
           </motion.p>
@@ -60,14 +55,13 @@ export function HeroContent({ profile }: { profile: SanityProfile | null }) {
       </div>
 
       {/* Role progress dots */}
-      <div className="flex items-center gap-1.5 mb-1">
-        {roles.map((_, i) => (
+      <div className="mt-3 flex items-center gap-1.5" aria-hidden>
+        {roles.map((role, i) => (
           <span
-            key={i}
-            className="rounded-full transition-all duration-300"
+            key={role}
+            className="h-1 rounded-full transition-all duration-300"
             style={{
               width: i === roleIndex ? "1.5rem" : "0.375rem",
-              height: "0.25rem",
               background: i === roleIndex ? "#00d9ff" : "rgba(255,255,255,0.2)",
             }}
           />

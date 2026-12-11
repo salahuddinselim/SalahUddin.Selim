@@ -1,72 +1,71 @@
-"use client"
-
-import { useState, useMemo, useCallback, startTransition } from "react"
-import dynamic from "next/dynamic"
 import Link from "next/link"
-import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
+import { ProjectCardActions } from "@/components/sections/project-card"
+import { SectionHeading } from "@/components/ui/section-heading"
+import { tints } from "@/lib/tints"
 import type { SanityProject } from "@/types"
 
-const ProjectCard = dynamic(
-  () => import("@/components/sections/project-card").then((mod) => mod.ProjectCard),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="rounded-2xl border border-white/[0.1] bg-white/[0.05] min-h-[280px] animate-pulse" />
-    ),
-  },
-)
+// Link colors use `!` because the inline `a { color }` rule in app/layout.tsx is
+// unlayered, so it beats normal Tailwind utilities.
+const cardTints = [tints.cyan, tints.amber, tints.violet, tints.emerald]
 
-export function ProjectsPreview({ projects: featuredProjects }: { projects: SanityProject[] }) {
-  const featured = useMemo(() => {
-    const f = featuredProjects.filter((p) => p.featured)
-    // Award-winning project first: PuzzleSolving-Game (6th Runner-Up UIU Spring 2025)
-    return [...f.filter((p) => p.awardWinner), ...f.filter((p) => !p.awardWinner)].slice(0, 4)
-  }, [featuredProjects])
-  const [activeProject, setActiveProject] = useState<SanityProject | null>(null)
+function pickFeatured(projects: SanityProject[]) {
+  const featured = projects.filter((p) => p.featured)
+  return [
+    ...featured.filter((p) => p.awardWinner),
+    ...featured.filter((p) => !p.awardWinner),
+  ].slice(0, 4)
+}
 
-  const handleSelectProject = useCallback((project: SanityProject | null) => {
-    startTransition(() => setActiveProject(project))
-  }, [])
-
+export function ProjectsPreview({ projects }: { projects: SanityProject[] }) {
   return (
-    <motion.section
-      id="projects-preview"
-      className="relative w-full py-24 sm:py-32 px-4"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
-      <div className="mx-auto max-w-6xl">
-        <motion.div className="mb-10">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-accent/60 mb-3">
-            Featured Work
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-            Projects
-          </h2>
-        </motion.div>
+    <section id="projects-preview" className="w-full px-5 py-9 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl">
+        <SectionHeading eyebrow="Featured Work" title="Projects" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-          {featured.map((project, i) => (
-            <ProjectCard
-              key={project._id ?? project.title}
-              project={project}
-              activeProject={activeProject}
-              setActiveProject={handleSelectProject}
-              priority={i < 3}
-            />
+        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {pickFeatured(projects).map((project, i) => (
+            <article
+              key={project._id}
+              className="reveal flex flex-col rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-[border-color,translate] duration-500 hover:-translate-y-1 hover:border-white/25 sm:p-6"
+            >
+              <span className={`mb-4 h-0.5 w-8 rounded-full ${cardTints[i].bar}`} aria-hidden />
+              <p className="mb-2 text-xs uppercase tracking-wide text-foreground/55">
+                {project.category}
+              </p>
+              <h3 className="mb-2 text-lg font-bold">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-block py-0.5 text-foreground! hover:text-accent!"
+                >
+                  {project.title}
+                </Link>
+              </h3>
+              <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-foreground/65">
+                {project.description}
+              </p>
+              <ul className="mb-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+                {(project.technologies ?? []).slice(0, 3).map((tech) => (
+                  <li
+                    key={tech}
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${cardTints[i].chip}`}
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              <ProjectCardActions project={project} />
+            </article>
           ))}
         </div>
 
-        <motion.div transition={{ duration: 0.4, delay: 0.2 }} className="flex justify-center">
+        <div className="flex justify-center">
           <Link href="/projects" className="btn-secondary">
             View All Projects
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={16} aria-hidden />
           </Link>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   )
 }

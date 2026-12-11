@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...projectUrls,
+    { url: `${base}/research`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/credentials`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/forge`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/persona`, changeFrequency: "monthly", priority: 0.8 },

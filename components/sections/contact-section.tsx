@@ -1,23 +1,47 @@
 "use client"
 
 import { useState, useCallback, type FormEvent } from "react"
-import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
-import { Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react"
+import {
+  AlertCircle,
+  CheckCircle2,
+  ChevronDown,
+  CircleHelp,
+  Database,
+  Eraser,
+  Loader2,
+  Mail,
+  Rocket,
+  Send,
+  ShieldCheck,
+  Workflow,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Turnstile, resetTurnstile } from "@/components/ui/turnstile"
-import { contactSectionCopy, contactFormFields, contactApiEndpoint, fallbackSocials } from "@/data"
+import { SocialOrbit } from "@/components/sections/social-orbit"
+import { SectionHeading } from "@/components/ui/section-heading"
+import {
+  contactSectionCopy,
+  contactFormFields,
+  contactApiEndpoint,
+  contactFaqs,
+  fallbackSocials,
+  workflowSteps,
+} from "@/data"
+import { tints } from "@/lib/tints"
 import type { SocialLinkData } from "@/lib/sanity/fetch"
 
-const SocialOrbit = dynamic(
-  () => import("@/components/sections/social-orbit").then((mod) => mod.SocialOrbit),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-[320px] h-[320px] rounded-full bg-white/[0.03] border border-white/10" />
-    ),
-  },
-)
+const workflowLook = [
+  { icon: CircleHelp, tint: tints.amber },
+  { icon: Database, tint: tints.orange },
+  { icon: Eraser, tint: tints.violet },
+  { icon: Workflow, tint: tints.cyan },
+  { icon: ShieldCheck, tint: tints.pink },
+  { icon: Rocket, tint: tints.emerald },
+]
+const cardClass = "rounded-lg border border-white/10 bg-white/[0.04] p-5"
+const cardLabelClass =
+  "mb-3 font-mono text-[11px] font-normal uppercase tracking-[0.2em] text-foreground/55"
 
 interface FormFields {
   name: string
@@ -145,23 +169,11 @@ export function ContactSection({
   }
 
   return (
-    <section id="contact" className="relative w-full py-24 sm:py-32 px-4">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="mb-10"
-        >
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-accent/60 mb-3">
-            Get In Touch
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-            {contactSectionCopy.heading}
-          </h2>
-        </motion.div>
+    <section id="contact" className="w-full px-5 py-9 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl">
+        <SectionHeading eyebrow="Workflow · Contact · FAQ" title={contactSectionCopy.heading} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
           {/* Form */}
           <motion.form
             initial="hidden"
@@ -170,10 +182,14 @@ export function ContactSection({
             custom={0}
             variants={fadeUp}
             onSubmit={handleSubmit}
-            className="lg:col-span-3 space-y-5"
+            className={`${cardClass} flex flex-col gap-4 lg:col-span-3`}
             noValidate
           >
-            <div aria-live="polite" role="status">
+            <h3 className="flex items-center gap-2.5 text-lg font-semibold">
+              <Mail size={18} className="text-accent" aria-hidden />
+              {contactSectionCopy.formHeading}
+            </h3>
+            <div aria-live="polite" role="status" className="empty:hidden">
               {/* Error banner */}
               {state === "error" && errorMsg && (
                 <div className="flex items-start gap-3 rounded-xl bg-error/10 border border-error/20 px-4 py-3">
@@ -191,7 +207,7 @@ export function ContactSection({
                 </div>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <InputField
                 label={contactFormFields.name.label}
                 value={fields.name}
@@ -259,13 +275,11 @@ export function ContactSection({
               <p className="text-xs text-error font-body mt-1">{fieldErrors.turnstileToken}</p>
             )}
 
-            <motion.button
+            <button
               type="submit"
               disabled={state === "loading"}
-              whileHover={state === "idle" ? { scale: 1.02 } : {}}
-              whileTap={state === "idle" ? { scale: 0.98 } : {}}
               className={cn(
-                "btn-primary w-full sm:w-auto justify-center min-h-[48px]",
+                "btn-primary w-full sm:w-auto sm:self-center justify-center min-h-[48px]",
                 state === "loading" && ["opacity-60 cursor-not-allowed"],
                 state === "success" && ["!bg-success !border-success"],
                 state === "error" && ["!bg-error/10 !text-error !border-error/20"],
@@ -295,25 +309,59 @@ export function ContactSection({
                   {contactSectionCopy.failedLabel}
                 </>
               )}
-            </motion.button>
+            </button>
           </motion.form>
 
-          {/* Social Orbit */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" as const }}
-            className="lg:col-span-2 flex flex-col items-center justify-center"
-          >
-            <h3 className="text-lg font-heading font-semibold text-foreground mb-2">
-              {contactSectionCopy.connectHeading}
-            </h3>
-            <p className="text-sm text-muted font-body text-center mb-6 max-w-xs">
-              {contactSectionCopy.connectDescription}
-            </p>
-            <SocialOrbit socials={socials} email={email} />
-          </motion.div>
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <div className={cardClass}>
+              <h3 className="text-center text-lg font-semibold">
+                {contactSectionCopy.connectHeading}
+              </h3>
+              <SocialOrbit socials={socials} email={email} />
+            </div>
+
+            <div className={`${cardClass} flex-1`}>
+              <h3 className={cardLabelClass}>How I Work</h3>
+              <ol className="grid grid-cols-3 gap-y-4">
+                {workflowSteps.map((step, i) => {
+                  const { icon: Icon, tint } = workflowLook[i]
+                  return (
+                    <li
+                      key={step}
+                      className="flex flex-col items-center gap-1.5 text-xs text-foreground/65"
+                    >
+                      <span className={`rounded-md border p-2.5 ${tint.card} ${tint.text}`}>
+                        <Icon size={16} aria-hidden />
+                      </span>
+                      {step}
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div className={`${cardClass} mt-4`}>
+          <h3 className={cardLabelClass}>FAQ</h3>
+          <div className="grid grid-cols-1 items-start gap-2 md:grid-cols-2">
+            {contactFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-md border border-white/10 bg-white/[0.03] px-4 transition-colors duration-300 open:border-accent/25 hover:border-accent/25"
+              >
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <ChevronDown
+                    size={16}
+                    aria-hidden
+                    className="shrink-0 text-foreground/50 transition-transform duration-300 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pb-4 text-sm leading-relaxed text-foreground/65">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -344,7 +392,10 @@ function InputField({
   const id = `field-${label.toLowerCase().replace(/\s+/g, "-")}`
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-foreground/80 font-body mb-1.5">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/65"
+      >
         {label}
         {required && <span className="text-accent ml-0.5">*</span>}
       </label>
@@ -361,14 +412,12 @@ function InputField({
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          "w-full px-4 py-3 rounded-xl text-sm font-body text-foreground placeholder:text-muted",
-          "bg-[rgba(17,24,39,0.65)] backdrop-blur-[12px]",
+          "w-full px-3.5 py-2.5 rounded-md text-sm font-body text-foreground placeholder:text-muted",
+          "bg-white/[0.05] hover:bg-white/[0.07]",
           "border",
-          error
-            ? "border-error/50 focus:border-error"
-            : "border-[rgba(255,255,255,0.06)] focus:border-accent/40",
+          error ? "border-error/50 focus:border-error" : "border-white/10 focus:border-accent/50",
           "focus:outline-none focus:shadow-[0_0_20px_rgba(0,217,255,0.06)]",
-          "transition-all duration-200",
+          "transition-all duration-300",
           "disabled:opacity-50 disabled:cursor-not-allowed",
         )}
       />
@@ -403,7 +452,10 @@ function TextareaField({
   const id = `field-${label.toLowerCase().replace(/\s+/g, "-")}`
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-foreground/80 font-body mb-1.5">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/65"
+      >
         {label}
         {required && <span className="text-accent ml-0.5">*</span>}
       </label>
@@ -415,18 +467,16 @@ function TextareaField({
         placeholder={placeholder}
         disabled={disabled}
         required={required}
-        rows={5}
+        rows={4}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          "w-full px-4 py-3 rounded-xl text-sm font-body text-foreground placeholder:text-muted resize-none",
-          "bg-[rgba(17,24,39,0.65)] backdrop-blur-[12px]",
+          "w-full px-3.5 py-2.5 rounded-md text-sm font-body text-foreground placeholder:text-muted resize-none",
+          "bg-white/[0.05] hover:bg-white/[0.07]",
           "border",
-          error
-            ? "border-error/50 focus:border-error"
-            : "border-[rgba(255,255,255,0.06)] focus:border-accent/40",
+          error ? "border-error/50 focus:border-error" : "border-white/10 focus:border-accent/50",
           "focus:outline-none focus:shadow-[0_0_20px_rgba(0,217,255,0.06)]",
-          "transition-all duration-200",
+          "transition-all duration-300",
           "disabled:opacity-50 disabled:cursor-not-allowed",
         )}
       />

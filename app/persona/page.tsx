@@ -18,7 +18,7 @@ export default async function PersonaPage() {
     getProjects().catch(() => []),
   ])
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <PersonaSection socials={socials} education={education} projectCount={projects.length} />
     </main>
   )

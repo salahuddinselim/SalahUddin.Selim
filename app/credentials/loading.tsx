@@ -1,6 +1,6 @@
 export default function CredentialsLoading() {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <div className="relative min-h-screen px-4 sm:px-6 md:px-8 pb-24 max-w-[1000px] mx-auto">
         <div className="mb-8">
           <div className="h-4 w-24 bg-white/5 rounded-full animate-pulse mb-3" />

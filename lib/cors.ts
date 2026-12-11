@@ -12,10 +12,31 @@ function getOrigin(request: Request): string | null {
   return request.headers.get("origin")
 }
 
+// The site's own address counts too, whatever it is running on (another local
+// port, a phone on the same network, a Vercel preview). Browsers set both
+// headers themselves, so another website cannot make them match.
+function isAllowed(request: Request, origin: string): boolean {
+  if (ALLOWED_ORIGINS.includes(origin)) return true
+  const host = request.headers.get("host")
+  if (!host) return false
+  try {
+    const url = new URL(origin)
+    const proto = request.headers.get("x-forwarded-proto")
+    return url.host === host && (!proto || url.protocol === `${proto}:`)
+  } catch {
+    return false // e.g. the opaque origin "null"
+  }
+}
+
+/** True only for the fixed addresses above, not for previews or other ports. */
+export function isPrimaryOrigin(request: Request): boolean {
+  return ALLOWED_ORIGINS.includes(getOrigin(request) ?? "")
+}
+
 export function isSameOrigin(request: Request): boolean {
   const origin = getOrigin(request)
   if (!origin) return true
-  return ALLOWED_ORIGINS.some((allowed) => origin === allowed)
+  return isAllowed(request, origin)
 }
 
 // Stricter check for state-changing (POST) endpoints: browsers always send
@@ -25,7 +46,7 @@ export function isSameOrigin(request: Request): boolean {
 export function requireSameOrigin(request: Request): boolean {
   const origin = getOrigin(request)
   if (!origin) return false
-  return ALLOWED_ORIGINS.some((allowed) => origin === allowed)
+  return isAllowed(request, origin)
 }
 
 export function corsResponse(request: Request, status = 204) {

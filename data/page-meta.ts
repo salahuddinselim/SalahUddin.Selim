@@ -35,6 +35,11 @@ export const pageMeta: Record<string, Metadata> = {
     "Projects: Web, IoT & Data Analysis",
     "Full-stack web, IoT, data science, and AI projects by Salah Uddin Selim, built with Next.js, React, Python, Java, PHP, and Arduino.",
   ),
+  research: buildPageMeta(
+    "/research",
+    "Research: Green AI, Medical AI & Data Mining",
+    "Research by Salah Uddin Selim: carbon-aware LLM inference, container forensics, leukemia classification, and gestational diabetes biomarkers.",
+  ),
   credentials: buildPageMeta(
     "/credentials",
     "Credentials & Certifications",

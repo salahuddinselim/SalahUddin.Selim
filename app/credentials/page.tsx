@@ -14,7 +14,7 @@ const CredentialsSection = nextDynamic(
 export default async function CredentialsPage() {
   const credentials = await getCredentials().catch(() => [])
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <CredentialsSection credentials={credentials} />
     </main>
   )

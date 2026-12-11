@@ -9,7 +9,7 @@ export default function ProjectsError({
   reset: () => void
 }) {
   return (
-    <main className="min-h-screen pt-28">
+    <main className="min-h-screen pt-28 md:pt-32">
       <section className="relative w-full py-24 sm:py-32 px-4">
         <div className="mx-auto max-w-6xl flex flex-col items-center justify-center text-center">
           <div className="w-14 h-14 rounded-xl bg-error/10 flex items-center justify-center mb-6">
