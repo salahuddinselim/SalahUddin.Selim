@@ -80,7 +80,8 @@ export async function buildKnowledge(): Promise<string> {
     ...projects.map(
       (p) =>
         `- ${p.title} (${p.year}) [${(p.technologies ?? []).join(", ")}]: ${p.description} ` +
-        `Details: ${siteUrl}/projects/${p.slug}${p.liveUrl ? ` Live: ${p.liveUrl}` : ""}`,
+        `${(p.longDescription ?? "").replace(/\s+/g, " ")} ` +
+        `Page: ${siteUrl}/projects/${p.slug}${p.liveUrl ? ` Live: ${p.liveUrl}` : ""}`,
     ),
   ]
     .filter((line, i, all) => line !== "" || all[i - 1] !== "")
