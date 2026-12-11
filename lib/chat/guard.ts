@@ -15,6 +15,8 @@ export const SUGGESTED_QUESTIONS = [
 export const REFUSAL =
   "I'm only here to help you learn about Salah Uddin Selim. Feel free to ask me about his work, skills, or experience!"
 
+export const isBangla = (text: string) => /\p{Script=Bengali}/u.test(text)
+
 /**
  * Returns the visitor's most recent questions (oldest first), or null if the
  * payload is malformed. Assistant turns sent by the browser are dropped on

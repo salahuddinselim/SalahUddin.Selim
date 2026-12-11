@@ -3,7 +3,14 @@ import { NextResponse } from "next/server"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { corsResponse, addCorsHeaders, requireSameOrigin } from "@/lib/cors"
 import { buildKnowledge } from "@/lib/chat/knowledge"
-import { SUGGESTED_QUESTIONS, buildSystemPrompt, parseQuestions, readReply } from "@/lib/chat/guard"
+import {
+  REFUSAL,
+  SUGGESTED_QUESTIONS,
+  buildSystemPrompt,
+  isBangla,
+  parseQuestions,
+  readReply,
+} from "@/lib/chat/guard"
 import { providers } from "@/lib/chat/providers"
 
 export const runtime = "nodejs"
@@ -26,9 +33,16 @@ const LIMITS = [
 /** Throws when every provider fails, so a failure is never cached. */
 async function answer(questions: string[]): Promise<string> {
   const system = buildSystemPrompt(await buildKnowledge())
+  const wantsBangla = isBangla(questions[questions.length - 1])
+  // Right answer, wrong language: only used if no provider does better.
+  let wrongLanguage: string | null = null
   for (const provider of providers) {
     try {
       const content = readReply(await provider.ask(system, questions))
+      if (content && wantsBangla && content !== REFUSAL && !isBangla(content)) {
+        wrongLanguage ??= content
+        continue
+      }
       if (content) return content
       console.error(`[chat] ${provider.name}: unusable reply`)
     } catch (error) {
@@ -38,6 +52,7 @@ async function answer(questions: string[]): Promise<string> {
       )
     }
   }
+  if (wrongLanguage) return wrongLanguage
   throw new Error("All chat providers failed")
 }
 

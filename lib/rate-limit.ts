@@ -37,6 +37,24 @@ export interface RateLimitConfig {
   windowMs: number
 }
 
+/**
+ * Upstash credentials under either name: UPSTASH_* when copied by hand from
+ * Upstash, KV_* when Vercel's Marketplace integration sets them. Pairs are never
+ * mixed, since a URL from one database with a token from another always fails.
+ */
+export function getRedisCredentials(
+  env: Record<string, string | undefined> = process.env,
+): { url: string; token: string } | null {
+  const pairs = [
+    [env.UPSTASH_REDIS_REST_URL, env.UPSTASH_REDIS_REST_TOKEN],
+    [env.KV_REST_API_URL, env.KV_REST_API_TOKEN],
+  ]
+  for (const [url, token] of pairs) {
+    if (url && token) return { url, token }
+  }
+  return null
+}
+
 const limiters = new Map<string, RateLimitFn>()
 
 // Vercel's edge network sets `x-vercel-forwarded-for` itself and it cannot be
@@ -65,27 +83,33 @@ export async function checkRateLimit(
 ) {
   let limiter = limiters.get(name)
   if (!limiter) {
-    const redisUrl = process.env.UPSTASH_REDIS_REST_URL
-    const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+    const credentials = getRedisCredentials()
 
-    if (redisUrl && redisToken) {
+    if (credentials) {
       try {
         const { Ratelimit } = await import("@upstash/ratelimit")
         const { Redis } = await import("@upstash/redis")
 
-        const redis = new Redis({ url: redisUrl, token: redisToken })
+        const redis = new Redis(credentials)
         const ratelimit = new Ratelimit({
           redis,
           limiter: Ratelimit.slidingWindow(config.max, `${config.windowMs}ms`),
           prefix: `ratelimit:${name}`,
           analytics: true,
         })
+        const fallback = createInMemoryLimiter(config.max, config.windowMs)
         limiter = async (identifier: string) => {
-          const result = await ratelimit.limit(identifier)
-          return {
-            success: result.success,
-            remaining: result.remaining,
-            reset: result.reset,
+          try {
+            const result = await ratelimit.limit(identifier)
+            return {
+              success: result.success,
+              remaining: result.remaining,
+              reset: result.reset,
+            }
+          } catch (err) {
+            // Wrong credentials or an outage must not take down chat and contact.
+            console.error("Redis rate limit failed, using in-memory limit:", err)
+            return fallback(identifier)
           }
         }
       } catch {

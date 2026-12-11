@@ -11,7 +11,7 @@ export const personaSectionCopy = {
 }
 
 export const personaStats = [
-  { value: "17", label: "Projects Built", color: "#00D9FF" },
+  { value: "22", label: "Projects Built", color: "#00D9FF" },
   { value: "—", label: "GitHub Repos", color: "#0891B2" },
   { value: "3.79", label: "CGPA / 4.0", color: "#22C55E" },
   { value: "137", label: "Credits Earned", color: "#F97316" },

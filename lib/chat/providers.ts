@@ -1,3 +1,5 @@
+import { isBangla } from "@/lib/chat/guard"
+
 const TIMEOUT_MS = 9_000
 const MAX_TOKENS = 400
 
@@ -44,35 +46,17 @@ async function askGemini(model: string, system: string, questions: string[]): Pr
   return parts.map((p) => p.text ?? "").join("")
 }
 
-async function askOpenRouter(system: string, questions: string[]): Promise<string> {
-  const apiKey = process.env.OPENROUTER_API_KEY
-  if (!apiKey) throw new Error("OPENROUTER_API_KEY not set")
-  const data = await postJson(
-    "https://openrouter.ai/api/v1/chat/completions",
-    {
-      Authorization: `Bearer ${apiKey}`,
-      // Header values must be ASCII: an em dash here made fetch throw on every call.
-      "X-Title": "Salah Uddin Selim Portfolio",
-    },
-    {
-      model: "google/gemma-4-31b-it:free",
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: formatQuestions(questions) },
-      ],
-      max_tokens: MAX_TOKENS,
-      temperature: 0.3,
-    },
-  )
-  return data?.choices?.[0]?.message?.content ?? ""
-}
-
 export function formatQuestions(questions: string[]): string {
   const earlier = questions.slice(0, -1)
   const current = questions[questions.length - 1]
-  return earlier.length
+  const text = earlier.length
     ? `Earlier questions, for context only:\n${earlier.map((q) => `- ${q}`).join("\n")}\n\nAnswer this question:\n${current}`
     : current
+  // With mostly English facts, the model sometimes answers a Bangla question in
+  // English despite the system prompt, so the language is restated here.
+  return isBangla(current)
+    ? `${text}\n\n(The "answer" text must be written in Bangla, বাংলা.)`
+    : text
 }
 
 /** Tried in order until one returns a usable reply. */
@@ -81,5 +65,4 @@ export const providers: { name: string; ask: (s: string, q: string[]) => Promise
     name: m,
     ask: (s: string, q: string[]) => askGemini(m, s, q),
   })),
-  { name: "openrouter", ask: askOpenRouter },
 ]

@@ -10,12 +10,12 @@ vi.mock("@/lib/chat/providers", () => ({
 import { POST } from "@/app/api/chat/route"
 
 const origin = "https://salah-uddin-selim.vercel.app"
-const post = (ip: string, headers: Record<string, string> = { origin }) =>
+const post = (ip: string, headers: Record<string, string> = { origin }, content = "Hi") =>
   POST(
     new Request(`${origin}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-vercel-forwarded-for": ip, ...headers },
-      body: JSON.stringify({ messages: [{ role: "user", content: "Hi" }] }),
+      body: JSON.stringify({ messages: [{ role: "user", content }] }),
     }),
   )
 
@@ -34,6 +34,16 @@ describe("POST /api/chat", () => {
     ask[0].mockRejectedValue(new Error("down"))
     ask[1].mockResolvedValue('{"onTopic":true,"answer":"Hello"}')
     expect(await (await post("2.2.2.2")).json()).toEqual({ role: "assistant", content: "Hello" })
+  })
+
+  it("retries when a Bangla question is answered in English", async () => {
+    ask[0].mockResolvedValue('{"onTopic":true,"answer":"Hello"}')
+    ask[1].mockResolvedValue('{"onTopic":true,"answer":"হ্যালো"}')
+    const reply = async (ip: string) =>
+      (await (await post(ip, { origin }, "তিনি কে?")).json()).content
+    expect(await reply("6.6.6.6")).toBe("হ্যালো")
+    ask[1].mockRejectedValue(new Error("down"))
+    expect(await reply("7.7.7.7")).toBe("Hello")
   })
 
   it("apologises instead of erroring when every provider is down", async () => {

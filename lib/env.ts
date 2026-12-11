@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { getRedisCredentials } from "./rate-limit"
 
 const envSchema = z.object({
   NEXT_PUBLIC_SANITY_PROJECT_ID: z.string().min(1, "NEXT_PUBLIC_SANITY_PROJECT_ID is required"),
@@ -18,6 +19,9 @@ const envSchema = z.object({
 
   UPSTASH_REDIS_REST_URL: z.string().url("UPSTASH_REDIS_REST_URL must be a valid URL").optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+  // Same database, as named by Vercel's Marketplace integration.
+  KV_REST_API_URL: z.string().url("KV_REST_API_URL must be a valid URL").optional(),
+  KV_REST_API_TOKEN: z.string().optional(),
 
   VERCEL_ENV: z.string().optional(),
   VERCEL_URL: z.string().optional(),
@@ -30,8 +34,6 @@ const PRODUCTION_RECOMMENDED_KEYS = [
   "TURNSTILE_SECRET_KEY",
   "RESEND_API_KEY",
   "CONTACT_EMAIL",
-  "UPSTASH_REDIS_REST_URL",
-  "UPSTASH_REDIS_REST_TOKEN",
 ] as const
 
 export function validateEnv(): Env {
@@ -51,7 +53,8 @@ export function validateEnv(): Env {
   }
 
   if (process.env.NODE_ENV === "production") {
-    const missing = PRODUCTION_RECOMMENDED_KEYS.filter((key) => !process.env[key])
+    const missing: string[] = PRODUCTION_RECOMMENDED_KEYS.filter((key) => !process.env[key])
+    if (!getRedisCredentials()) missing.push("UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN")
     if (missing.length > 0) {
       console.warn(
         `\n⚠️  Production build is missing recommended env vars: ${missing.join(", ")}\n` +

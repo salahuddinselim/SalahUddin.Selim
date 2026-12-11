@@ -58,7 +58,7 @@ const reasons: Reason[] = [
 export function WhyHireMe({ projectCount }: { projectCount?: number }) {
   const stats = [
     { value: "3.79", label: "CGPA / 4.00 · UIU" },
-    { value: `${projectCount || 17}`, label: "Projects built" },
+    { value: `${projectCount || 22}`, label: "Projects built" },
     { value: "4", label: "Research manuscripts" },
     { value: "6th Runner-Up", label: "UIU Software Project Competition" },
   ]
