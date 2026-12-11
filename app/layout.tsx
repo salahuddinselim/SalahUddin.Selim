@@ -77,13 +77,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://id5e9a8v.apicdn.sanity.io" />
-        <link rel="preconnect" href="https://challenges.cloudflare.com" />
-        <link rel="dns-prefetch" href="https://id5e9a8v.apicdn.sanity.io" />
-        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
-        <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
-      </head>
       <body className="min-h-screen bg-[#0a0a0a] text-foreground antialiased relative overflow-x-hidden">
         <a
           href="#main-content"

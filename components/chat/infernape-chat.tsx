@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, User, Loader2, Sparkles, SendHorizontal } from "lucide-react"
+import { X, User, Loader2, SendHorizontal } from "lucide-react"
 import Image from "next/image"
 import { MAX_QUESTION_LENGTH, SUGGESTED_QUESTIONS } from "@/lib/chat/guard"
 
@@ -25,7 +25,6 @@ const WELCOME_MESSAGE: Message = {
 export function InfernapeChat({ open, onClose }: InfernapeChatProps) {
   const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE])
   const [loading, setLoading] = useState(false)
-  const [asked, setAsked] = useState(false)
   const [draft, setDraft] = useState("")
   const bottomRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -53,7 +52,6 @@ export function InfernapeChat({ open, onClose }: InfernapeChatProps) {
 
   const handleQuestion = async (question: string) => {
     if (loading) return
-    setAsked(true)
 
     const userMsg: Message = { role: "user", content: question }
     setMessages((prev) => [...prev, userMsg])
@@ -193,43 +191,20 @@ export function InfernapeChat({ open, onClose }: InfernapeChatProps) {
             </div>
 
             <div className="p-4 border-t border-white/10 shrink-0">
-              {!asked ? (
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Sparkles size={12} className="text-cyan-400" />
-                    <span className="text-xs font-mono text-white/40 uppercase tracking-wider">
-                      Choose a question
-                    </span>
-                  </div>
-                  {SUGGESTED_QUESTIONS.map((q) => (
-                    <motion.button
-                      key={q}
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => handleQuestion(q)}
-                      disabled={loading}
-                      className="w-full text-left px-4 py-2.5 rounded-xl text-sm text-white/70 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white hover:border-cyan-400/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {q}
-                    </motion.button>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {SUGGESTED_QUESTIONS.map((q) => (
-                    <motion.button
-                      key={q}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => handleQuestion(q)}
-                      disabled={loading}
-                      className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 hover:text-white hover:bg-white/10 hover:border-cyan-400/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                      {q}
-                    </motion.button>
-                  ))}
-                </div>
-              )}
+              <div className="flex flex-wrap gap-2">
+                {SUGGESTED_QUESTIONS.map((q) => (
+                  <motion.button
+                    key={q}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleQuestion(q)}
+                    disabled={loading}
+                    className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:border-cyan-400/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                  >
+                    {q}
+                  </motion.button>
+                ))}
+              </div>
               <form onSubmit={handleSubmit} className="mt-3 flex items-center gap-2">
                 <input
                   type="text"

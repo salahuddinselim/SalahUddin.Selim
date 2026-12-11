@@ -13,7 +13,9 @@ export const fontBody = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-body",
-  display: "swap",
+  // Body text is the homepage's largest paint. "swap" repainted it when Inter
+  // arrived late; "optional" keeps the size-matched fallback for that one visit.
+  display: "optional",
   preload: true,
   fallback: ["system-ui", "sans-serif"],
 })

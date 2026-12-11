@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion", "react-icons"],
     optimizeServerReact: true,
     scrollRestoration: true,
+    inlineCss: true,
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,

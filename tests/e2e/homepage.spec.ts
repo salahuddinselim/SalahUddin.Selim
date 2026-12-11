@@ -56,3 +56,34 @@ test.describe("Not found page", () => {
     await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached()
   })
 })
+
+test.describe("Chatbot", () => {
+  test("sends a typed question and shows the reply", async ({ page }) => {
+    await page.route("**/api/chat", async (route) => {
+      const { messages } = route.request().postDataJSON()
+      await route.fulfill({
+        json: { role: "assistant", content: `Echo: ${messages.at(-1).content}` },
+      })
+    })
+    await page.goto("/")
+    await page
+      .getByRole("button", { name: /infernape|chat|ask/i })
+      .first()
+      .click()
+    const dialog = page.getByRole("dialog", { name: "Chat with Infernape" })
+    await dialog.getByLabel("Ask a question about Salah").fill("What is AgriPOS?")
+    await dialog.getByRole("button", { name: "Send question" }).click()
+    await expect(dialog.getByText("Echo: What is AgriPOS?")).toBeVisible()
+  })
+})
+
+test.describe("Persona page", () => {
+  test("shows exact credits and the current focus", async ({ page }) => {
+    await page.goto("/persona")
+    const main = page.locator("main").last()
+    await expect(main).toContainText("137")
+    await expect(main).not.toContainText("137+")
+    await expect(main).toContainText("Python, PHP, and AI/ML")
+    await expect(main).not.toContainText("JavaFX")
+  })
+})

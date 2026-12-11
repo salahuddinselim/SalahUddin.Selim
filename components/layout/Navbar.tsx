@@ -22,6 +22,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
+  // Stays true after the first open so the close animation can still play.
+  const [chatLoaded, setChatLoaded] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const mobileMenuRef = useRef<HTMLElement>(null)
   const mobileToggleRef = useRef<HTMLButtonElement>(null)
@@ -196,7 +198,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3">
-          <ChatButton onClick={() => setChatOpen(true)} label={chatLabel} />
+          <ChatButton
+            onClick={() => {
+              setChatLoaded(true)
+              setChatOpen(true)
+            }}
+            label={chatLabel}
+          />
 
           <motion.button
             ref={mobileToggleRef}
@@ -294,7 +302,7 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-      <InfernapeChat open={chatOpen} onClose={() => setChatOpen(false)} />
+      {chatLoaded && <InfernapeChat open={chatOpen} onClose={() => setChatOpen(false)} />}
     </>
   )
 }
